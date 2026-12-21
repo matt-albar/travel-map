@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matt's travel map</title>
+<meta name="claude:search" content="An interactive world map of travel: places already visited are teal pins and shaded countries or states, places on the travel wish list are coral pins colored by priority tier. Visitors can zoom, filter by visited or wish-list tier, jump to regions and click a pin for trip details. It works like a personal travel scratch map or been-there map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f9,#0d171d);--ink:light-dark(#14232b,#e6eef1);--mute:light-dark(#5b6b73,#94a6ae);
+--sea:light-dark(#dce9ee,#0f2430);--land:light-dark(#c9d2d6,#2a3a43);--edge:light-dark(#f6f8f9,#0d171d);
+--seen:#0f8a85;--seenf:light-dark(#8fcfc9,#1f6f6a);--want:#e4572e;--wantf:light-dark(#f6c2ae,#7a3a26);
+--card:light-dark(#ffffff,#152229);--line:light-dark(#dfe6e9,#24343c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 16px}
+.stat b{display:block;font-size:34px;line-height:1.1}
+.stat span{color:var(--mute);font-size:14px}
+.stat.s b{color:var(--seen)}.stat.w b{color:var(--want)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:currentColor;font-weight:500}
+button.seen[aria-pressed=true]{background:var(--seen);color:#fff;border-color:var(--seen)}
+button.want[aria-pressed=true]{background:var(--want);color:#fff;border-color:var(--want)}
+button:focus-visible{outline:3px solid var(--want);outline-offset:2px}
+.sep{width:1px;height:28px;background:var(--line);margin:0 4px}
+#wrap{position:relative;background:var(--sea);border-radius:14px;overflow:hidden;aspect-ratio:1.9;max-height:680px;width:100%}
+@media(max-width:600px){#wrap{aspect-ratio:1.3}.sep{display:none}}
+#map{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.land{fill:var(--land);stroke:var(--edge);stroke-width:.5}
+.land.v{fill:var(--seenf)}.land.b{fill:var(--wantf)}
+.st{fill:none;stroke:var(--edge);stroke-width:.4}
+.pin{stroke:#fff;cursor:pointer}
+.pin.v{fill:var(--seen)}.pin.b{fill:var(--want)}.pin.h{fill:var(--ink)}
+.pin.t2{fill-opacity:.8}.pin.t3{fill-opacity:.55}
+.pin.sel{stroke:var(--ink);stroke-width:3}
+#tip{position:absolute;left:12px;bottom:12px;max-width:min(380px,calc(100% - 24px));background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px #0003;display:none}
+#tip h3{margin:0 0 2px;font-size:20px}
+#tip p{margin:4px 0;font-size:15px}
+#tip .k{color:var(--mute)}
+#tip .x{position:absolute;top:4px;right:4px;border:0;background:none;min-height:36px;padding:0 10px}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:10px;color:#fff}
+.tag.v{background:var(--seen)}.tag.b{background:var(--want)}.tag.h{background:var(--mute)}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin:28px 0}
+h2{font-size:24px;margin:0 0 10px}
+ul{list-style:none;margin:0;padding:0}
+li{padding:9px 0;border-top:1px solid var(--line)}
+li button{all:unset;cursor:pointer;font-weight:500}
+li button:focus-visible{outline:2px solid var(--want)}
+li small{display:block;color:var(--mute);font-size:14px}
+.t{font-size:13px;color:var(--mute);margin-left:6px}
+footer{color:var(--mute);font-size:14px;padding-bottom:28px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1 id="h">Where I've been, and where I'm going next</h1>
+<p class="sub" id="sub">Teal is visited. Coral is on the travel list, darker for higher priority.</p>
+<div class="stats" id="stats"></div>
+<div class="bar" role="group" aria-label="Show on map">
+<button class="seen" id="fV" aria-pressed="true">Visited</button>
+<button class="want" id="f1" aria-pressed="true">Must do</button>
+<button class="want" id="f2" aria-pressed="true">Want to</button>
+<button class="want" id="f3" aria-pressed="true">Someday</button>
+<span class="sep"></span>
+<button id="zW">World</button><button id="zN">North America</button><button id="zE">Europe</button><button id="zA">Asia &amp; Pacific</button>
+</div>
+</header>
+<main>
+<div id="wrap"><svg id="map" aria-label="World travel map"></svg><div id="load">Loading map…</div>
+<div id="tip" role="dialog" aria-live="polite"></div></div>
+<div class="lists"><section><h2>Travel list</h2><ul id="lb"></ul></section><section><h2>Trips taken</h2><ul id="lv"></ul></section></div>
+</main>
+<footer>Data from the Vacations &amp; Trips sheet. Map shapes: Natural Earth via world-atlas and us-atlas.</footer>
+<script src="d3.min.js"></script>
+<script src="topojson-client.min.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tierN=t=>t?+String(t)[0]:0, tierL={1:'Must do',2:'Want to',3:'Someday'};
+const show={V:true,1:true,2:true,3:true};
+const svg=d3.select('#map'),g=svg.append('g'),gl=g.append('g'),gs=g.append('g'),gp=g.append('g');
+const proj=d3.geoNaturalEarth1(),path=d3.geoPath(proj);
+let P=[],k=1,sel=null,W=0,H=0,FC=null;
+const regions={zW:null,zN:[[-170,72],[-52,8]],zE:[[-26,71],[35,34]],zA:[[90,45],[180,-48]]};
+const zoom=d3.zoom().scaleExtent([1,40]).on('zoom',e=>{k=e.transform.k;g.attr('transform',e.transform);size()});
+svg.call(zoom);
+function size(){gp.selectAll('circle').attr('r',d=>(d.status==='Home'?5:d.status==='Visited'?4.5:4+ (3-tierN(d.tier))*0.6)/Math.sqrt(k)).attr('stroke-width',d=>(d===sel?2.5:1)/Math.sqrt(k))}
+function vis(d){return d.status==='Home'||(d.status==='Visited'?show.V:show[tierN(d.tier)])}
+function draw(){
+ W=svg.node().clientWidth;H=svg.node().clientHeight;
+ proj.fitExtent([[6,6],[W-6,H-6]],FC);
+ gl.selectAll('path').attr('d',path);gs.selectAll('path').attr('d',path);
+ gp.selectAll('circle').attr('cx',d=>proj([d.lng,d.lat])[0]).attr('cy',d=>proj([d.lng,d.lat])[1]);
+ size();
+}
+function shade(){
+ const vC=new Set(),bC=new Set(),vS=new Set(),bS=new Set();
+ P.forEach(d=>{if(!vis(d))return;const v=d.status!=='Backlog';(v?vC:bC).add(d.country);if(d.state)(v?vS:bS).add(d.state)});
+ gl.selectAll('path').attr('class',f=>{const n=f.properties.name;if(n==='United States of America')return 'land';return 'land'+(vC.has(n)?' v':bC.has(n)?' b':'')});
+ gs.selectAll('path').attr('class',f=>{const n=f.properties.name;return 'land'+(vS.has(n)?' v':bS.has(n)?' b':'')});
+ gp.selectAll('circle').attr('display',d=>vis(d)?null:'none');
+}
+function tip(d){
+ sel=d;size();gp.selectAll('circle').classed('sel',x=>x===d);
+ const t=document.getElementById('tip');let h;
+ if(d.status==='Backlog'){h=`<h3>${esc(d.place)}</h3><p><span class="tag b">${esc(tierL[tierN(d.tier)])}</span> ${esc(d.trip)}</p>`+
+  (d.todo?`<p>${esc(d.todo)}</p>`:'')+(d.best?`<p><span class="k">Best time:</span> ${esc(d.best)}</p>`:'')+
+  (d.days?`<p><span class="k">Trip length:</span> ${esc(d.days)} days${d.cost?` · <span class="k">est.</span> $${esc(Number(d.cost).toLocaleString())} pp`:''}</p>`:'');}
+ else if(d.status==='Visited'){h=`<h3>${esc(d.place)}</h3><p><span class="tag v">Visited</span> ${esc(d.trip)} · ${esc(d.when)}</p>`+
+  (d.purpose?`<p><span class="k">Purpose:</span> ${esc(d.purpose)}</p>`:'')+(d.highlights?`<p>${esc(d.highlights)}</p>`:'')+
+  (d.album?`<p><a href="${esc(d.album)}" target="_blank" rel="noopener">Photo album</a></p>`:'');}
+ else h=`<h3>${esc(d.place)}</h3><p><span class="tag h">Home base</span></p>`;
+ t.innerHTML=h+'<button class="x" aria-label="Close">✕</button>';t.style.display='block';
+ t.querySelector('.x').onclick=()=>{t.style.display='none';sel=null;gp.selectAll('circle').classed('sel',false);size()};
+}
+function go(id){const b=regions[id];if(!b){svg.transition().duration(600).call(zoom.transform,d3.zoomIdentity);return}
+ const [[x0,y0],[x1,y1]]=[proj(b[0]),proj(b[1])],s=Math.min(40,.92/Math.max((x1-x0)/W,(y1-y0)/H));
+ svg.transition().duration(600).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(s).translate(-(x0+x1)/2,-(y0+y1)/2))}
+function focus(d){const [x,y]=proj([d.lng,d.lat]);const s=Math.max(k,5);
+ svg.transition().duration(600).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(s).translate(-x,-y));tip(d);
+ document.getElementById('wrap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+function lists(){
+ const by=(arr,key)=>{const m=new Map();arr.forEach(d=>{if(!m.has(d[key]))m.set(d[key],[]);m.get(d[key]).push(d)});return [...m]};
+ const B=by(P.filter(d=>d.status==='Backlog'),'trip').sort((a,b)=>tierN(a[1][0].tier)-tierN(b[1][0].tier));
+ document.getElementById('lb').innerHTML=B.map(([n,a],i)=>`<li><button data-l="b${i}">${esc(n)}</button><span class="t">${esc(tierL[tierN(a[0].tier)])}</span><small>${esc(a.map(d=>d.place).join(', '))}</small></li>`).join('');
+ const V=by(P.filter(d=>d.status==='Visited'),'trip');
+ document.getElementById('lv').innerHTML=V.map(([n,a],i)=>`<li><button data-l="v${i}">${esc(n)}</button><span class="t">${esc(a[0].when)}</span><small>${esc(a.map(d=>d.place).join(', '))}</small></li>`).join('');
+ document.querySelectorAll('li button').forEach(b=>b.onclick=()=>{const id=b.dataset.l,arr=(id[0]==='b'?B:V)[+id.slice(1)][1];focus(arr[0])});
+}
+function stats(){
+ const v=P.filter(d=>d.status!=='Backlog'),b=P.filter(d=>d.status==='Backlog');
+ const vc=new Set(v.map(d=>d.country)),vs=new Set(v.map(d=>d.state).filter(Boolean));
+ const nc=new Set(b.map(d=>d.country).filter(c=>!vc.has(c))),bt=new Set(b.map(d=>d.trip));
+ document.getElementById('h').textContent=`${vc.size} countries so far, ${nc.size} more on the list`;
+ document.getElementById('stats').innerHTML=[['s',vc.size,'countries visited'],['s',vs.size,'US states + DC'],['s',new Set(v.filter(d=>d.status==='Visited').map(d=>d.trip+d.when)).size,'trips logged'],['w',bt.size,'trips on the list'],['w',nc.size,'new countries & territories']]
+  .map(([c,n,l])=>`<div class="stat ${c}"><b>${n}</b><span>${l}</span></div>`).join('');
+}
+Promise.all(['countries-50m.json','states-10m.json','places.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f);return r.json()}))).then(([w,s,p])=>{
+ P=p;document.getElementById('load').remove();
+ const cf=topojson.feature(w,w.objects.countries).features.filter(f=>f.properties.name!=='Antarctica');FC={type:'FeatureCollection',features:cf};
+ gl.selectAll('path').data(cf).join('path');
+ gs.selectAll('path').data(topojson.feature(s,s.objects.states).features).join('path');
+ gp.selectAll('circle').data(P.slice().sort((a,b)=>(a.status==='Backlog')-(b.status==='Backlog'))).join('circle')
+  .attr('class',d=>'pin '+(d.status==='Visited'?'v':d.status==='Backlog'?'b t'+tierN(d.tier):'h'))
+  .on('click',(e,d)=>{e.stopPropagation();tip(d)}).append('title').text(d=>d.place);
+ stats();lists();shade();draw();
+ new ResizeObserver(draw).observe(svg.node());
+}).catch(e=>{document.getElementById('load').textContent='Map data did not load ('+e.message+').'});
+const tg=(id,key)=>{const b=document.getElementById(id);b.onclick=()=>{show[key]=!show[key];b.setAttribute('aria-pressed',show[key]);shade()}};
+tg('fV','V');tg('f1',1);tg('f2',2);tg('f3',3);
+Object.keys(regions).forEach(id=>document.getElementById(id).onclick=()=>go(id));
+}
+</script>
+</body>
+</html>
