@@ -4,161 +4,252 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matt's travel map</title>
-<meta name="claude:search" content="An interactive world map of travel: places already visited are teal pins and shaded countries or states, places on the travel wish list are coral pins colored by priority tier. Visitors can zoom, filter by visited or wish-list tier, jump to regions and click a pin for trip details. It works like a personal travel scratch map or been-there map.">
+<meta name="claude:search" content="An interactive world map of travel: places already visited are teal circles with shaded countries and US states, and places on the travel wish list are coral stars, diamonds and circles by priority tier. Visitors can play a year-by-year timeline, filter the wish list by month, budget and trip length, zoom to regions and click a pin or trip for details. It works like a personal travel scratch map or been-there map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f6f8f9,#0d171d);--ink:light-dark(#14232b,#e6eef1);--mute:light-dark(#5b6b73,#94a6ae);
+--bg:light-dark(#f6f8f9,#0d171d);--ink:light-dark(#14232b,#e6eef1);--mute:light-dark(#56666e,#9aacb4);
 --sea:light-dark(#dce9ee,#0f2430);--land:light-dark(#c9d2d6,#2a3a43);--edge:light-dark(#f6f8f9,#0d171d);
---seen:#0f8a85;--seenf:light-dark(#8fcfc9,#1f6f6a);--want:#e4572e;--wantf:light-dark(#f6c2ae,#7a3a26);
---card:light-dark(#ffffff,#152229);--line:light-dark(#dfe6e9,#24343c)}
+--seen:#0f8a85;--seenf:light-dark(#8fcfc9,#1f6f6a);
+--t1:#b8321a;--t2:#e4572e;--t3:#ef9a3c;--wantf:light-dark(#f6c2ae,#7a3a26);
+--home:light-dark(#14232b,#e6eef1);
+--card:light-dark(#ffffff,#152229);--line:light-dark(#d5dde1,#2a3b44)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
 header,main,footer{max-width:1240px;margin:0 auto;padding:0 16px}
 header{padding-top:28px}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700;margin:0 0 6px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.05;font-weight:700;margin:0 0 6px}
 .sub{color:var(--mute);margin:0 0 18px}
 .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 16px}
 .stat b{display:block;font-size:34px;line-height:1.1}
 .stat span{color:var(--mute);font-size:14px}
-.stat.s b{color:var(--seen)}.stat.w b{color:var(--want)}
+.stat.s b{color:var(--seen)}.stat.w b{color:var(--t2)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
-button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{border-color:currentColor;font-weight:500}
-button.seen[aria-pressed=true]{background:var(--seen);color:#fff;border-color:var(--seen)}
-button.want[aria-pressed=true]{background:var(--want);color:#fff;border-color:var(--want)}
-button:focus-visible{outline:3px solid var(--want);outline-offset:2px}
-.sep{width:1px;height:28px;background:var(--line);margin:0 4px}
+.lab{font-size:14px;color:var(--mute);margin-right:2px}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+select{padding:0 10px;border-radius:10px}
+button[aria-pressed=false]{opacity:.55}
+button.chip{display:inline-flex;align-items:center;gap:8px}
+button.chip svg{width:16px;height:16px;flex:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--t2);outline-offset:2px}
+.time{display:flex;align-items:center;gap:10px;flex:1 1 320px}
+.time input{flex:1;accent-color:var(--seen);height:44px}
+.time output{font-weight:700;font-size:20px;min-width:3.2em;text-align:right}
 #wrap{position:relative;background:var(--sea);border-radius:14px;overflow:hidden;aspect-ratio:1.9;max-height:680px;width:100%}
-@media(max-width:600px){#wrap{aspect-ratio:1.3}.sep{display:none}}
+@media(max-width:600px){#wrap{aspect-ratio:1.25}}
 #map{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-.land{fill:var(--land);stroke:var(--edge);stroke-width:.5}
+.land{fill:var(--land);stroke:var(--edge);stroke-width:.5;vector-effect:non-scaling-stroke}
 .land.v{fill:var(--seenf)}.land.b{fill:var(--wantf)}
-.st{fill:none;stroke:var(--edge);stroke-width:.4}
-.pin{stroke:#fff;cursor:pointer}
-.pin.v{fill:var(--seen)}.pin.b{fill:var(--want)}.pin.h{fill:var(--ink)}
-.pin.t2{fill-opacity:.8}.pin.t3{fill-opacity:.55}
-.pin.sel{stroke:var(--ink);stroke-width:3}
-#tip{position:absolute;left:12px;bottom:12px;max-width:min(380px,calc(100% - 24px));background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px #0003;display:none}
-#tip h3{margin:0 0 2px;font-size:20px}
+.mk{cursor:pointer;outline:none}
+.mk .hit{fill:transparent}
+.mk .sym{stroke:#fff;stroke-width:1.2}
+.mk.v .sym{fill:var(--seen)}.mk.t1 .sym{fill:var(--t1)}.mk.t2 .sym{fill:var(--t2)}.mk.t3 .sym{fill:var(--t3)}.mk.h .sym{fill:var(--home)}
+.mk.dim{opacity:.18}
+.mk.sel .ring{display:block}.ring{display:none;fill:none;stroke:var(--ink);stroke-width:2.5}
+.mk:focus-visible .ring{display:block;stroke:var(--t2)}
+#tip{position:absolute;left:12px;bottom:12px;max-width:min(400px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--card);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px #0003;display:none}
+#tip h3{margin:0 0 4px;font-size:20px;padding-right:30px}
 #tip p{margin:4px 0;font-size:15px}
+#tip .e+.e{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
 #tip .k{color:var(--mute)}
-#tip .x{position:absolute;top:4px;right:4px;border:0;background:none;min-height:36px;padding:0 10px}
-.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:10px;color:#fff}
-.tag.v{background:var(--seen)}.tag.b{background:var(--want)}.tag.h{background:var(--mute)}
+#tip .x{position:absolute;top:4px;right:4px;border:0;background:none;padding:0 12px}
+#tip a{color:var(--seen)}
+#tip .stops{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#tip .stops button{min-height:36px;font-size:14px;padding:0 10px}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:10px;color:#fff;margin-right:4px}
+.tag.v{background:var(--seen)}.tag.t1{background:var(--t1)}.tag.t2{background:var(--t2)}.tag.t3{background:var(--t3);color:#14232b}.tag.h{background:var(--mute)}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+#note{font-size:14px;color:var(--mute);margin:8px 0 0;min-height:1.5em}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin:28px 0}
 h2{font-size:24px;margin:0 0 10px}
 ul{list-style:none;margin:0;padding:0}
 li{padding:9px 0;border-top:1px solid var(--line)}
-li button{all:unset;cursor:pointer;font-weight:500}
-li button:focus-visible{outline:2px solid var(--want)}
+li.off{opacity:.4}
+li button{all:unset;cursor:pointer;font-weight:500;padding:4px 0}
+li button:focus-visible{outline:2px solid var(--t2)}
 li small{display:block;color:var(--mute);font-size:14px}
 .t{font-size:13px;color:var(--mute);margin-left:6px}
 footer{color:var(--mute);font-size:14px;padding-bottom:28px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
 <h1 id="h">Where I've been, and where I'm going next</h1>
-<p class="sub" id="sub">Teal is visited. Coral is on the travel list, darker for higher priority.</p>
+<p class="sub">Teal is visited. The travel list is a star for must do, a diamond for want to and a circle for someday.</p>
 <div class="stats" id="stats"></div>
 <div class="bar" role="group" aria-label="Show on map">
-<button class="seen" id="fV" aria-pressed="true">Visited</button>
-<button class="want" id="f1" aria-pressed="true">Must do</button>
-<button class="want" id="f2" aria-pressed="true">Want to</button>
-<button class="want" id="f3" aria-pressed="true">Someday</button>
-<span class="sep"></span>
-<button id="zW">World</button><button id="zN">North America</button><button id="zE">Europe</button><button id="zA">Asia &amp; Pacific</button>
+<button class="chip" id="fV" aria-pressed="true"><svg viewBox="-8 -8 16 16"><circle r="6" fill="var(--seen)"/></svg>Visited</button>
+<button class="chip" id="f1" aria-pressed="true"><svg viewBox="-8 -8 16 16"><path id="s1" fill="var(--t1)"/></svg>Must do</button>
+<button class="chip" id="f2" aria-pressed="true"><svg viewBox="-8 -8 16 16"><path id="s2" fill="var(--t2)"/></svg>Want to</button>
+<button class="chip" id="f3" aria-pressed="true"><svg viewBox="-8 -8 16 16"><circle r="5" fill="var(--t3)"/></svg>Someday</button>
 </div>
+<div class="bar">
+<div class="time"><span class="lab">Trips through</span><input type="range" id="yr" aria-label="Show trips through year"><output id="yo"></output><button id="play" aria-label="Play timeline">Play</button></div>
+</div>
+<div class="bar" role="group" aria-label="Filter the travel list">
+<span class="lab">Travel list:</span>
+<select id="fm" aria-label="Month"><option value="">Any month</option></select>
+<select id="fc" aria-label="Budget per person"><option value="">Any budget</option><option>2000</option><option>3000</option><option>5000</option><option>7500</option></select>
+<select id="fd" aria-label="Trip length"><option value="">Any length</option><option>5</option><option>7</option><option>10</option><option>14</option></select>
+</div>
+<div class="bar"><span class="lab">Zoom:</span><button id="zW">World</button><button id="zN">North America</button><button id="zE">Europe</button><button id="zA">Asia &amp; Pacific</button></div>
 </header>
 <main>
-<div id="wrap"><svg id="map" aria-label="World travel map"></svg><div id="load">Loading map…</div>
+<div id="wrap"><svg id="map" aria-label="World travel map. Use Tab to move between places and Enter to open one."></svg><div id="load">Loading map…</div>
 <div id="tip" role="dialog" aria-live="polite"></div></div>
+<p id="note"></p>
 <div class="lists"><section><h2>Travel list</h2><ul id="lb"></ul></section><section><h2>Trips taken</h2><ul id="lv"></ul></section></div>
 </main>
-<footer>Data from the Vacations &amp; Trips sheet. Map shapes: Natural Earth via world-atlas and us-atlas.</footer>
+<footer>Data from the Vacations &amp; Trips sheet. Cost estimates are rough, per person, including flights from Charlotte. Map shapes: Natural Earth via world-atlas and us-atlas.</footer>
 <script src="d3.min.js"></script>
 <script src="topojson-client.min.js"></script>
 <script>
 {
+// Set to false to count "Lived" places without shading them.
+const SHADE_LIVED=true;
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tierN=t=>t?+String(t)[0]:0, tierL={1:'Must do',2:'Want to',3:'Someday'};
-const show={V:true,1:true,2:true,3:true};
+const tierN=t=>t?+String(t)[0]||3:0, tierL={1:'Must do',2:'Want to',3:'Someday'};
+const money=n=>'$'+Number(n).toLocaleString();
+const isB=e=>e.status==='Backlog', isHome=e=>e.status==='Home'||e.status==='Lived';
+const star=d3.symbol(d3.symbolStar,150)(), dia=d3.symbol(d3.symbolDiamond,120)();
+document.getElementById('s1').setAttribute('d',d3.symbol(d3.symbolStar,90)());
+document.getElementById('s2').setAttribute('d',d3.symbol(d3.symbolDiamond,70)());
+const show={V:true,1:true,2:true,3:true},F={m:'',c:'',d:''};
 const svg=d3.select('#map'),g=svg.append('g'),gl=g.append('g'),gs=g.append('g'),gp=g.append('g');
 const proj=d3.geoNaturalEarth1(),path=d3.geoPath(proj);
-let P=[],k=1,sel=null,W=0,H=0,FC=null;
+let E=[],M=[],k=1,sel=new Set(),W=0,H=0,FC=null,Y=9999,Y0=0,Y1=0,timer=null;
 const regions={zW:null,zN:[[-170,72],[-52,8]],zE:[[-26,71],[35,34]],zA:[[90,45],[180,-48]]};
-const zoom=d3.zoom().scaleExtent([1,40]).on('zoom',e=>{k=e.transform.k;g.attr('transform',e.transform);size()});
-svg.call(zoom);
-function size(){gp.selectAll('circle').attr('r',d=>(d.status==='Home'?5:d.status==='Visited'?4.5:4+ (3-tierN(d.tier))*0.6)/Math.sqrt(k)).attr('stroke-width',d=>(d===sel?2.5:1)/Math.sqrt(k))}
-function vis(d){return d.status==='Home'||(d.status==='Visited'?show.V:show[tierN(d.tier)])}
-function draw(){
- W=svg.node().clientWidth;H=svg.node().clientHeight;
- proj.fitExtent([[6,6],[W-6,H-6]],FC);
- gl.selectAll('path').attr('d',path);gs.selectAll('path').attr('d',path);
- gp.selectAll('circle').attr('cx',d=>proj([d.lng,d.lat])[0]).attr('cy',d=>proj([d.lng,d.lat])[1]);
- size();
+const zoom=d3.zoom().scaleExtent([1,40]).on('zoom',e=>{k=e.transform.k;g.attr('transform',e.transform);place()});
+svg.call(zoom).on('click',()=>closeTip());
+
+// An entry is one row of places.json. A marker groups entries at the same spot.
+function entryOn(e){
+ if(isHome(e))return true;
+ if(e.status==='Visited')return show.V&&(e.year==null||e.year<=Y);
+ const t=tierN(e.tier);if(!show[t])return false;
+ if(F.m&&!(e.months||[]).includes(F.m))return false;
+ if(F.c&&!(e.cost!=null&&e.cost<=+F.c))return false;
+ if(F.d&&!(e.days!=null&&e.days<=+F.d))return false;
+ return true;
 }
-function shade(){
+function kind(m){const on=m.es.filter(entryOn),es=on.length?on:m.es;
+ if(es.some(e=>e.status==='Visited'))return 'v';if(es.some(isHome))return 'h';
+ return 't'+Math.min(...es.filter(isB).map(e=>tierN(e.tier)))}
+function sym(c){return c==='t1'?star:c==='t2'?dia:null}
+function xy(m){return proj([m.lng,m.lat])}
+function place(){gp.selectAll('g.mk').attr('transform',m=>{const p=xy(m);return `translate(${p[0]},${p[1]}) scale(${1/k})`})}
+function draw(){W=svg.node().clientWidth;H=svg.node().clientHeight;if(!W||!H)return;
+ proj.fitExtent([[8,8],[W-8,H-8]],FC);gl.selectAll('path').attr('d',path);gs.selectAll('path').attr('d',path);place()}
+function render(){
+ gp.selectAll('g.mk').each(function(m){
+  const on=m.es.some(entryOn),c=kind(m),g1=d3.select(this);
+  g1.attr('class','mk '+c+(sel.has(m)?' sel':'')+(sel.size&&!sel.has(m)?' dim':'')).attr('display',on?null:'none').attr('tabindex',on?0:-1);
+  g1.select('.sym').remove();const s=sym(c);
+  (s?g1.insert('path','.ring').attr('d',s):g1.insert('circle','.ring').attr('r',c==='h'?4.5:c==='t3'?5.5:6)).attr('class','sym');
+  if(c==='h')g1.select('.sym').attr('rx',1);
+ });
  const vC=new Set(),bC=new Set(),vS=new Set(),bS=new Set();
- P.forEach(d=>{if(!vis(d))return;const v=d.status!=='Backlog';(v?vC:bC).add(d.country);if(d.state)(v?vS:bS).add(d.state)});
+ E.forEach(e=>{if(!entryOn(e))return;if(e.status==='Lived'&&!SHADE_LIVED)return;const v=!isB(e);(v?vC:bC).add(e.country);if(e.state)(v?vS:bS).add(e.state)});
  gl.selectAll('path').attr('class',f=>{const n=f.properties.name;if(n==='United States of America')return 'land';return 'land'+(vC.has(n)?' v':bC.has(n)?' b':'')});
  gs.selectAll('path').attr('class',f=>{const n=f.properties.name;return 'land'+(vS.has(n)?' v':bS.has(n)?' b':'')});
- gp.selectAll('circle').attr('display',d=>vis(d)?null:'none');
+ stats();listState();
+ const nb=E.filter(e=>isB(e)&&entryOn(e)),bt=new Set(nb.map(e=>e.trip)).size,filt=F.m||F.c||F.d;
+ document.getElementById('note').textContent=(Y<Y1?`Showing trips through ${Y}. `:'')+(filt?`${bt} travel-list trip${bt===1?'':'s'} match the filters.`:'');
 }
-function tip(d){
- sel=d;size();gp.selectAll('circle').classed('sel',x=>x===d);
- const t=document.getElementById('tip');let h;
- if(d.status==='Backlog'){h=`<h3>${esc(d.place)}</h3><p><span class="tag b">${esc(tierL[tierN(d.tier)])}</span> ${esc(d.trip)}</p>`+
-  (d.todo?`<p>${esc(d.todo)}</p>`:'')+(d.best?`<p><span class="k">Best time:</span> ${esc(d.best)}</p>`:'')+
-  (d.days?`<p><span class="k">Trip length:</span> ${esc(d.days)} days${d.cost?` · <span class="k">est.</span> $${esc(Number(d.cost).toLocaleString())} pp`:''}</p>`:'');}
- else if(d.status==='Visited'){h=`<h3>${esc(d.place)}</h3><p><span class="tag v">Visited</span> ${esc(d.trip)} · ${esc(d.when)}</p>`+
-  (d.purpose?`<p><span class="k">Purpose:</span> ${esc(d.purpose)}</p>`:'')+(d.highlights?`<p>${esc(d.highlights)}</p>`:'')+
-  (d.album?`<p><a href="${esc(d.album)}" target="_blank" rel="noopener">Photo album</a></p>`:'');}
- else h=`<h3>${esc(d.place)}</h3><p><span class="tag h">Home base</span></p>`;
- t.innerHTML=h+'<button class="x" aria-label="Close">✕</button>';t.style.display='block';
- t.querySelector('.x').onclick=()=>{t.style.display='none';sel=null;gp.selectAll('circle').classed('sel',false);size()};
+function stats(){
+ const v=E.filter(e=>!isB(e)&&(isHome(e)||e.year==null||e.year<=Y)),b=E.filter(isB);
+ const vc=new Set(v.map(e=>e.country)),vs=new Set(v.map(e=>e.state).filter(Boolean));
+ const nc=new Set(b.map(e=>e.country).filter(c=>!vc.has(c))),bt=new Set(b.map(e=>e.trip));
+ const trips=new Set(v.filter(e=>e.status==='Visited').map(e=>e.trip+'|'+e.when)).size;
+ document.getElementById('h').textContent=`${vc.size} countries so far, ${nc.size} more countries and territories on the list`;
+ document.getElementById('stats').innerHTML=[['s',vc.size,'countries visited'],['s',vs.size,'US states + DC'],['s',trips,'trips logged'],['w',bt.size,'trips on the list'],['w',nc.size,'new countries & territories']]
+  .map(([c,n,l])=>`<div class="stat ${c}"><b>${n}</b><span>${l}</span></div>`).join('');
+}
+function closeTip(){document.getElementById('tip').style.display='none';sel=new Set();render()}
+function entryHtml(e){
+ if(isB(e)){const t=tierN(e.tier);return `<div class="e"><p><span class="tag t${t}">${esc(tierL[t])}</span>${esc(e.trip)}</p>`+
+  (e.note?`<p>${esc(e.note)}</p>`:(e.todo?`<p>${esc(e.todo)}</p>`:''))+(e.best?`<p><span class="k">Best time:</span> ${esc(e.best)}</p>`:'')+
+  (e.days?`<p><span class="k">Whole trip:</span> ${esc(e.days)} days${e.cost?`, about ${esc(money(e.cost))} per person`:''}</p>`:'')+'</div>'}
+ if(e.status==='Visited')return `<div class="e"><p><span class="tag v">Visited</span>${esc(e.trip)} · ${esc(e.when)}</p>`+
+  (e.note?`<p>${esc(e.note)}</p>`:'')+(e.purpose?`<p><span class="k">Purpose:</span> ${esc(e.purpose)}</p>`:'')+
+  (!e.note&&e.highlights?`<p>${esc(e.highlights)}</p>`:'')+(/^https?:\/\//.test(e.album||'')?`<p><a href="${esc(e.album)}" target="_blank" rel="noopener">Photo album</a></p>`:'')+'</div>';
+ return `<div class="e"><p><span class="tag h">${e.status==='Lived'?'Lived here':'Home base'}</span></p></div>`;
+}
+function showTip(html){const t=document.getElementById('tip');t.innerHTML=html+'<button class="x" aria-label="Close">✕</button>';t.style.display='block';
+ t.querySelector('.x').onclick=e=>{e.stopPropagation();closeTip()};
+ t.querySelectorAll('[data-m]').forEach(b=>b.onclick=e=>{e.stopPropagation();focusMarker(M[+b.dataset.m])});t.onclick=e=>e.stopPropagation()}
+function markerTip(m){sel=new Set([m]);render();const es=m.es.filter(entryOn);
+ showTip(`<h3>${esc(m.place)}</h3>`+(es.length?es:m.es).map(entryHtml).join(''))}
+function frame(pts){const xs=pts.map(m=>xy(m));
+ const [x0,x1]=d3.extent(xs,p=>p[0]),[y0,y1]=d3.extent(xs,p=>p[1]);
+ const s=Math.min(8,Math.max(1,.75/Math.max((x1-x0+1)/W,(y1-y0+1)/H)));
+ svg.transition().duration(matchMedia('(prefers-reduced-motion:reduce)').matches?0:650).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(s).translate(-(x0+x1)/2,-(y0+y1)/2))}
+function focusMarker(m){frame([m]);markerTip(m)}
+function tripTip(name,b){
+ const ms=M.filter(m=>m.es.some(e=>e.trip===name&&(b?isB(e):!isB(e))));
+ if(!b&&ms.some(m=>m.es.some(e=>e.trip===name&&e.year!=null&&e.year>Y))){Y=Y1;yrIn.value=Y1;yo.value=Y1}
+ sel=new Set(ms);render();frame(ms);
+ const e=ms[0].es.find(e=>e.trip===name);
+ const head=b?`<p><span class="tag t${tierN(e.tier)}">${esc(tierL[tierN(e.tier)])}</span>${esc(e.best||'')}</p><p>${esc(e.todo||'')}</p>`+(e.days?`<p><span class="k">Trip:</span> ${esc(e.days)} days${e.cost?`, about ${esc(money(e.cost))} per person`:''}</p>`:'')
+  :`<p><span class="tag v">Visited</span>${esc(e.when)}${e.purpose?' · '+esc(e.purpose):''}</p>`+(e.highlights?`<p>${esc(e.highlights)}</p>`:'');
+ showTip(`<h3>${esc(name)}</h3>${head}<p class="k">${ms.length} stop${ms.length>1?'s':''}:</p><div class="stops">${ms.map(m=>`<button data-m="${M.indexOf(m)}">${esc(m.place)}</button>`).join('')}</div>`);
+ document.getElementById('wrap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
 }
 function go(id){const b=regions[id];if(!b){svg.transition().duration(600).call(zoom.transform,d3.zoomIdentity);return}
  const [[x0,y0],[x1,y1]]=[proj(b[0]),proj(b[1])],s=Math.min(40,.92/Math.max((x1-x0)/W,(y1-y0)/H));
  svg.transition().duration(600).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(s).translate(-(x0+x1)/2,-(y0+y1)/2))}
-function focus(d){const [x,y]=proj([d.lng,d.lat]);const s=Math.max(k,5);
- svg.transition().duration(600).call(zoom.transform,d3.zoomIdentity.translate(W/2,H/2).scale(s).translate(-x,-y));tip(d);
- document.getElementById('wrap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+let LB=[],LV=[];
 function lists(){
- const by=(arr,key)=>{const m=new Map();arr.forEach(d=>{if(!m.has(d[key]))m.set(d[key],[]);m.get(d[key]).push(d)});return [...m]};
- const B=by(P.filter(d=>d.status==='Backlog'),'trip').sort((a,b)=>tierN(a[1][0].tier)-tierN(b[1][0].tier));
- document.getElementById('lb').innerHTML=B.map(([n,a],i)=>`<li><button data-l="b${i}">${esc(n)}</button><span class="t">${esc(tierL[tierN(a[0].tier)])}</span><small>${esc(a.map(d=>d.place).join(', '))}</small></li>`).join('');
- const V=by(P.filter(d=>d.status==='Visited'),'trip');
- document.getElementById('lv').innerHTML=V.map(([n,a],i)=>`<li><button data-l="v${i}">${esc(n)}</button><span class="t">${esc(a[0].when)}</span><small>${esc(a.map(d=>d.place).join(', '))}</small></li>`).join('');
- document.querySelectorAll('li button').forEach(b=>b.onclick=()=>{const id=b.dataset.l,arr=(id[0]==='b'?B:V)[+id.slice(1)][1];focus(arr[0])});
+ const by=arr=>{const m=new Map();arr.forEach(e=>{if(!m.has(e.trip))m.set(e.trip,[]);m.get(e.trip).push(e)});return [...m]};
+ LB=by(E.filter(isB)).sort((a,b)=>tierN(a[1][0].tier)-tierN(b[1][0].tier));
+ LV=by(E.filter(e=>e.status==='Visited'));
+ document.getElementById('lb').innerHTML=LB.map(([n,a],i)=>`<li data-i="${i}"><button data-b="1" data-i="${i}">${esc(n)}</button><span class="t">${esc(tierL[tierN(a[0].tier)])}${a[0].cost?' · '+esc(money(a[0].cost)):''}</span><small>${esc(a.map(e=>e.place).join(', '))}</small></li>`).join('');
+ document.getElementById('lv').innerHTML=LV.map(([n,a],i)=>`<li data-i="${i}"><button data-b="0" data-i="${i}">${esc(n)}</button><span class="t">${esc(a[0].when)}</span><small>${esc(a.map(e=>e.place).join(', '))}</small></li>`).join('');
+ document.querySelectorAll('li button').forEach(bt=>bt.onclick=ev=>{ev.stopPropagation();const b=bt.dataset.b==='1';tripTip((b?LB:LV)[+bt.dataset.i][0],b)});
 }
-function stats(){
- const v=P.filter(d=>d.status!=='Backlog'),b=P.filter(d=>d.status==='Backlog');
- const vc=new Set(v.map(d=>d.country)),vs=new Set(v.map(d=>d.state).filter(Boolean));
- const nc=new Set(b.map(d=>d.country).filter(c=>!vc.has(c))),bt=new Set(b.map(d=>d.trip));
- document.getElementById('h').textContent=`${vc.size} countries so far, ${nc.size} more on the list`;
- document.getElementById('stats').innerHTML=[['s',vc.size,'countries visited'],['s',vs.size,'US states + DC'],['s',new Set(v.filter(d=>d.status==='Visited').map(d=>d.trip+d.when)).size,'trips logged'],['w',bt.size,'trips on the list'],['w',nc.size,'new countries & territories']]
-  .map(([c,n,l])=>`<div class="stat ${c}"><b>${n}</b><span>${l}</span></div>`).join('');
+function listState(){
+ document.querySelectorAll('#lb li').forEach(li=>li.classList.toggle('off',!LB[+li.dataset.i][1].some(entryOn)));
+ document.querySelectorAll('#lv li').forEach(li=>li.classList.toggle('off',!LV[+li.dataset.i][1].some(entryOn)));
 }
+const yrIn=document.getElementById('yr'),yo=document.getElementById('yo'),playB=document.getElementById('play');
+function setYear(y){Y=y;yrIn.value=y;yo.value=y;render()}
+function stop(){clearInterval(timer);timer=null;playB.textContent='Play'}
+yrIn.oninput=()=>{stop();setYear(+yrIn.value)};
+playB.onclick=()=>{if(timer){stop();return}
+ const ys=[...new Set(E.filter(e=>e.year!=null).map(e=>e.year))].sort((a,b)=>a-b);let i=Y>=Y1?0:Math.max(0,ys.findIndex(y=>y>Y));
+ playB.textContent='Pause';setYear(ys[i]);timer=setInterval(()=>{i++;if(i>=ys.length){stop();return}setYear(ys[i])},matchMedia('(prefers-reduced-motion:reduce)').matches?1400:900)};
+MONTHS.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;document.getElementById('fm').append(o)});
+[...document.querySelectorAll('#fc option')].slice(1).forEach(o=>{o.value=o.textContent;o.textContent='Up to '+money(o.textContent)});
+[...document.querySelectorAll('#fd option')].slice(1).forEach(o=>{o.value=o.textContent;o.textContent='Up to '+o.textContent+' days'});
+[['fm','m'],['fc','c'],['fd','d']].forEach(([id,key])=>document.getElementById(id).onchange=e=>{F[key]=e.target.value;render()});
+const tg=(id,key)=>{const b=document.getElementById(id);b.onclick=()=>{show[key]=!show[key];b.setAttribute('aria-pressed',show[key]);render()}};
+tg('fV','V');tg('f1',1);tg('f2',2);tg('f3',3);
+Object.keys(regions).forEach(id=>document.getElementById(id).onclick=()=>go(id));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()});
+
 Promise.all(['countries-50m.json','states-10m.json','places.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f);return r.json()}))).then(([w,s,p])=>{
- P=p;document.getElementById('load').remove();
+ E=p;document.getElementById('load').remove();
+ const by=new Map();E.forEach(e=>{const key=e.place+'|'+e.lat.toFixed(2)+'|'+e.lng.toFixed(2);if(!by.has(key))by.set(key,{place:e.place,lat:e.lat,lng:e.lng,es:[]});by.get(key).es.push(e)});
+ M=[...by.values()].sort((a,b)=>(a.es.some(e=>!isB(e)))-(b.es.some(e=>!isB(e))));
+ const ys=E.filter(e=>e.year!=null).map(e=>e.year);Y0=Math.min(...ys);Y1=Math.max(...ys);Y=Y1;
+ yrIn.min=Y0;yrIn.max=Y1;yrIn.step=1;yrIn.value=Y1;yo.value=Y1;
  const cf=topojson.feature(w,w.objects.countries).features.filter(f=>f.properties.name!=='Antarctica');FC={type:'FeatureCollection',features:cf};
  gl.selectAll('path').data(cf).join('path');
  gs.selectAll('path').data(topojson.feature(s,s.objects.states).features).join('path');
- gp.selectAll('circle').data(P.slice().sort((a,b)=>(a.status==='Backlog')-(b.status==='Backlog'))).join('circle')
-  .attr('class',d=>'pin '+(d.status==='Visited'?'v':d.status==='Backlog'?'b t'+tierN(d.tier):'h'))
-  .on('click',(e,d)=>{e.stopPropagation();tip(d)}).append('title').text(d=>d.place);
- stats();lists();shade();draw();
+ const mk=gp.selectAll('g.mk').data(M).join('g').attr('class','mk').attr('role','button')
+  .attr('aria-label',m=>m.place+': '+m.es.map(e=>isB(e)?tierL[tierN(e.tier)]+' '+e.trip:e.status==='Visited'?'visited, '+e.trip+' '+e.when:e.status==='Lived'?'lived here':'home').join('; '))
+  .on('click',(ev,m)=>{ev.stopPropagation();markerTip(m)})
+  .on('keydown',(ev,m)=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();focusMarker(m)}});
+ mk.append('circle').attr('class','hit').attr('r',13);
+ mk.append('circle').attr('class','ring').attr('r',10);
+ mk.append('title').text(m=>m.place);
+ lists();render();draw();
  new ResizeObserver(draw).observe(svg.node());
 }).catch(e=>{document.getElementById('load').textContent='Map data did not load ('+e.message+').'});
-const tg=(id,key)=>{const b=document.getElementById(id);b.onclick=()=>{show[key]=!show[key];b.setAttribute('aria-pressed',show[key]);shade()}};
-tg('fV','V');tg('f1',1);tg('f2',2);tg('f3',3);
-Object.keys(regions).forEach(id=>document.getElementById(id).onclick=()=>go(id));
 }
 </script>
 </body>

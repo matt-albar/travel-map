@@ -63,10 +63,11 @@ def main():
         lat, lng = num(p.get("Latitude", "")), num(p.get("Longitude", ""))
         if not p.get("Place") or lat is None or lng is None:
             continue
-        status = p.get("Map Status") or {"History": "Visited", "Backlog": "Backlog", "Home": "Home"}.get(p.get("Source"), "Backlog")
+        status = p.get("Map Status") or {"History": "Visited", "Backlog": "Backlog", "Home": "Home", "Lived": "Lived"}.get(p.get("Source"), "Backlog")
         link = p.get("Linked Trip / Destination", "")
         d = {"place": p["Place"], "lat": lat, "lng": lng, "status": status, "trip": link,
-             "country": COUNTRY_NAMES.get(p.get("Country", ""), p.get("Country", "")), "state": p.get("US State", "")}
+             "country": COUNTRY_NAMES.get(p.get("Country", ""), p.get("Country", "")), "state": p.get("US State", ""),
+             "note": p.get("Stop Notes", ""), "year": num(p.get("Year", ""))}
         if link in trips:
             t = trips[link]
             m = t["months"]
@@ -76,7 +77,8 @@ def main():
             b = dests[link]
             d.update(tier=b.get("Tier", ""), style=b.get("Trip Style", ""), todo=b.get("Top Things to Do", ""),
                      best=b.get("Best Time to Go", ""), days=num(b.get("Ideal Days", "")),
-                     cost=num(b.get("Est. Cost per Person (USD)", "")), plan=b.get("Status", ""))
+                     cost=num(b.get("Est. Cost per Person (USD)", "")), plan=b.get("Status", ""),
+                     months=[m.strip()[:3].title() for m in b.get("Best Months", "").split(",") if m.strip()])
         out.append(d)
 
     if not out:

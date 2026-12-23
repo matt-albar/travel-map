@@ -6,7 +6,9 @@
   "status": "Home",
   "trip": "",
   "country": "United States of America",
-  "state": "North Carolina"
+  "state": "North Carolina",
+  "note": "",
+  "year": null
  },
  {
   "place": "Lisbon",
@@ -16,6 +18,8 @@
   "trip": "Portugal",
   "country": "Portugal",
   "state": "",
+  "note": "Alfama, Belém, trams and miradouros",
+  "year": 2026,
   "when": "Sep 2026",
   "purpose": "Vacation",
   "highlights": "Lisbon & Porto",
@@ -29,6 +33,8 @@
   "trip": "Portugal",
   "country": "Portugal",
   "state": "",
+  "note": "Ribeira waterfront, port lodges in Gaia",
+  "year": 2026,
   "when": "Sep 2026",
   "purpose": "Vacation",
   "highlights": "Lisbon & Porto",
@@ -42,6 +48,8 @@
   "trip": "Pittsburgh wedding",
   "country": "United States of America",
   "state": "Pennsylvania",
+  "note": "",
+  "year": 2026,
   "when": "May 2026",
   "purpose": "Wedding",
   "highlights": "",
@@ -55,6 +63,8 @@
   "trip": "Iceland",
   "country": "Iceland",
   "state": "",
+  "note": "Base for the Golden Circle and south coast",
+  "year": 2025,
   "when": "May 2025",
   "purpose": "Vacation",
   "highlights": "",
@@ -68,6 +78,8 @@
   "trip": "Benelux",
   "country": "Netherlands",
   "state": "",
+  "note": "",
+  "year": 2023,
   "when": "Aug 2023",
   "purpose": "Vacation",
   "highlights": "",
@@ -81,6 +93,8 @@
   "trip": "Benelux",
   "country": "Luxembourg",
   "state": "",
+  "note": "",
+  "year": 2023,
   "when": "Aug 2023",
   "purpose": "Vacation",
   "highlights": "",
@@ -94,6 +108,8 @@
   "trip": "Benelux",
   "country": "Belgium",
   "state": "",
+  "note": "",
+  "year": 2023,
   "when": "Aug 2023",
   "purpose": "Vacation",
   "highlights": "",
@@ -107,6 +123,8 @@
   "trip": "SIOP 2023",
   "country": "United States of America",
   "state": "Massachusetts",
+  "note": "",
+  "year": 2023,
   "when": "Apr 2023",
   "purpose": "Conference",
   "highlights": "SIOP",
@@ -120,6 +138,8 @@
   "trip": "Finger Lakes wedding",
   "country": "United States of America",
   "state": "New York",
+  "note": "",
+  "year": 2022,
   "when": "Sep 2022",
   "purpose": "Wedding",
   "highlights": "",
@@ -133,6 +153,8 @@
   "trip": "SIOP 2022",
   "country": "United States of America",
   "state": "Washington",
+  "note": "",
+  "year": 2022,
   "when": "Apr 2022",
   "purpose": "Conference",
   "highlights": "SIOP",
@@ -146,6 +168,8 @@
   "trip": "Orlando",
   "country": "United States of America",
   "state": "Florida",
+  "note": "",
+  "year": 2021,
   "when": "Nov 2021",
   "purpose": "Vacation",
   "highlights": "Universal Studios, Disney",
@@ -159,6 +183,8 @@
   "trip": "Dallas work trip",
   "country": "United States of America",
   "state": "Texas",
+  "note": "",
+  "year": 2020,
   "when": "Mar 2020",
   "purpose": "Work",
   "highlights": "",
@@ -172,6 +198,8 @@
   "trip": "Peru",
   "country": "Peru",
   "state": "",
+  "note": "Old Inca capital and base for Machu Picchu",
+  "year": 2019,
   "when": "Jun 2019",
   "purpose": "Vacation",
   "highlights": "Machu Picchu",
@@ -185,6 +213,8 @@
   "trip": "Peru",
   "country": "Peru",
   "state": "",
+  "note": "Inca citadel above the Urubamba valley",
+  "year": 2019,
   "when": "Jun 2019",
   "purpose": "Vacation",
   "highlights": "Machu Picchu",
@@ -198,6 +228,8 @@
   "trip": "SIOP 2019",
   "country": "United States of America",
   "state": "District of Columbia",
+  "note": "",
+  "year": 2019,
   "when": "Apr 2019",
   "purpose": "Conference",
   "highlights": "SIOP",
@@ -211,6 +243,8 @@
   "trip": "New Haven work trip",
   "country": "United States of America",
   "state": "Connecticut",
+  "note": "",
+  "year": 2018,
   "when": "Aug 2018",
   "purpose": "Work",
   "highlights": "",
@@ -224,6 +258,8 @@
   "trip": "Hawaii",
   "country": "United States of America",
   "state": "Hawaii",
+  "note": "",
+  "year": 2018,
   "when": "Aug 2018",
   "purpose": "Vacation",
   "highlights": "",
@@ -237,6 +273,8 @@
   "trip": "Hawaii",
   "country": "United States of America",
   "state": "Hawaii",
+  "note": "",
+  "year": 2018,
   "when": "Aug 2018",
   "purpose": "Vacation",
   "highlights": "",
@@ -250,6 +288,8 @@
   "trip": "Birmingham work trip",
   "country": "United States of America",
   "state": "Alabama",
+  "note": "",
+  "year": 2018,
   "when": "May 2018",
   "purpose": "Work",
   "highlights": "",
@@ -263,6 +303,8 @@
   "trip": "Hilton Head",
   "country": "United States of America",
   "state": "South Carolina",
+  "note": "",
+  "year": 2017,
   "when": "Aug 2017",
   "purpose": "Vacation",
   "highlights": "Beach",
@@ -276,6 +318,8 @@
   "trip": "Australia",
   "country": "Australia",
   "state": "",
+  "note": "City and the Blue Mountains",
+  "year": 2015,
   "when": "Jul 2015 to Sep 2015",
   "purpose": "Vacation and School trip",
   "highlights": "City, Blue Mountains; Beach, mountains, zoo; Scuba diving on the Great Barrier Reef",
@@ -289,6 +333,8 @@
   "trip": "Australia",
   "country": "Australia",
   "state": "",
+  "note": "School stay; beaches, hinterland mountains, zoo",
+  "year": 2015,
   "when": "Jul 2015 to Sep 2015",
   "purpose": "Vacation and School trip",
   "highlights": "City, Blue Mountains; Beach, mountains, zoo; Scuba diving on the Great Barrier Reef",
@@ -302,6 +348,8 @@
   "trip": "Australia",
   "country": "Australia",
   "state": "",
+  "note": "Scuba diving on the Great Barrier Reef",
+  "year": 2015,
   "when": "Jul 2015 to Sep 2015",
   "purpose": "Vacation and School trip",
   "highlights": "City, Blue Mountains; Beach, mountains, zoo; Scuba diving on the Great Barrier Reef",
@@ -315,6 +363,8 @@
   "trip": "Australia",
   "country": "Australia",
   "state": "",
+  "note": "Reef trips and the Daintree",
+  "year": 2015,
   "when": "Jul 2015 to Sep 2015",
   "purpose": "Vacation and School trip",
   "highlights": "City, Blue Mountains; Beach, mountains, zoo; Scuba diving on the Great Barrier Reef",
@@ -328,6 +378,8 @@
   "trip": "UK field trip",
   "country": "United Kingdom",
   "state": "",
+  "note": "",
+  "year": 2012,
   "when": "Apr 2012",
   "purpose": "School trip",
   "highlights": "",
@@ -341,6 +393,8 @@
   "trip": "UK field trip",
   "country": "United Kingdom",
   "state": "",
+  "note": "",
+  "year": 2012,
   "when": "Apr 2012",
   "purpose": "School trip",
   "highlights": "",
@@ -354,6 +408,8 @@
   "trip": "UK field trip",
   "country": "United Kingdom",
   "state": "",
+  "note": "",
+  "year": 2012,
   "when": "Apr 2012",
   "purpose": "School trip",
   "highlights": "",
@@ -367,6 +423,8 @@
   "trip": "Vermont",
   "country": "United States of America",
   "state": "Vermont",
+  "note": "",
+  "year": 2011,
   "when": "Jul 2011",
   "purpose": "Vacation",
   "highlights": "",
@@ -380,6 +438,8 @@
   "trip": "Alaska cruise",
   "country": "United States of America",
   "state": "Alaska",
+  "note": "",
+  "year": 2010,
   "when": "Jul 2010",
   "purpose": "Vacation",
   "highlights": "Cruise, glaciers, Yukon",
@@ -393,6 +453,8 @@
   "trip": "Alaska cruise",
   "country": "United States of America",
   "state": "Alaska",
+  "note": "",
+  "year": 2010,
   "when": "Jul 2010",
   "purpose": "Vacation",
   "highlights": "Cruise, glaciers, Yukon",
@@ -406,6 +468,8 @@
   "trip": "Alaska cruise",
   "country": "United States of America",
   "state": "Alaska",
+  "note": "",
+  "year": 2010,
   "when": "Jul 2010",
   "purpose": "Vacation",
   "highlights": "Cruise, glaciers, Yukon",
@@ -419,6 +483,8 @@
   "trip": "Alaska cruise",
   "country": "United States of America",
   "state": "Alaska",
+  "note": "",
+  "year": 2010,
   "when": "Jul 2010",
   "purpose": "Vacation",
   "highlights": "Cruise, glaciers, Yukon",
@@ -432,6 +498,8 @@
   "trip": "Ohio",
   "country": "United States of America",
   "state": "Ohio",
+  "note": "",
+  "year": 2008,
   "when": "Aug 2008",
   "purpose": "Vacation",
   "highlights": "Cedar Point, Halls of Fame, family visit",
@@ -445,6 +513,8 @@
   "trip": "Ohio",
   "country": "United States of America",
   "state": "Ohio",
+  "note": "",
+  "year": 2008,
   "when": "Aug 2008",
   "purpose": "Vacation",
   "highlights": "Cedar Point, Halls of Fame, family visit",
@@ -458,6 +528,8 @@
   "trip": "Orlando field trip",
   "country": "United States of America",
   "state": "Florida",
+  "note": "",
+  "year": 2008,
   "when": "Apr 2008",
   "purpose": "School trip",
   "highlights": "Universal Studios, Disney",
@@ -471,6 +543,8 @@
   "trip": "Las Vegas & Grand Canyon",
   "country": "United States of America",
   "state": "Nevada",
+  "note": "",
+  "year": 2006,
   "when": "Jul 2006",
   "purpose": "Vacation",
   "highlights": "Grand Canyon",
@@ -484,6 +558,8 @@
   "trip": "Las Vegas & Grand Canyon",
   "country": "United States of America",
   "state": "Arizona",
+  "note": "Day trip from Las Vegas",
+  "year": 2006,
   "when": "Jul 2006",
   "purpose": "Vacation",
   "highlights": "Grand Canyon",
@@ -497,6 +573,8 @@
   "trip": "Outer Banks",
   "country": "United States of America",
   "state": "North Carolina",
+  "note": "",
+  "year": 2005,
   "when": "Jul 2005",
   "purpose": "Vacation",
   "highlights": "Beach",
@@ -510,6 +588,8 @@
   "trip": "Boston",
   "country": "United States of America",
   "state": "Massachusetts",
+  "note": "",
+  "year": 2004,
   "when": "Nov 2004",
   "purpose": "Vacation",
   "highlights": "",
@@ -523,6 +603,8 @@
   "trip": "Virginia",
   "country": "United States of America",
   "state": "Virginia",
+  "note": "",
+  "year": 2003,
   "when": "Jul 2003",
   "purpose": "Vacation",
   "highlights": "Williamsburg, Natural Bridge State Park",
@@ -536,6 +618,8 @@
   "trip": "Virginia",
   "country": "United States of America",
   "state": "Virginia",
+  "note": "Natural Bridge State Park",
+  "year": 2003,
   "when": "Jul 2003",
   "purpose": "Vacation",
   "highlights": "Williamsburg, Natural Bridge State Park",
@@ -549,6 +633,8 @@
   "trip": "Virginia",
   "country": "United States of America",
   "state": "Virginia",
+  "note": "",
+  "year": 2003,
   "when": "Jul 2003",
   "purpose": "Vacation",
   "highlights": "Williamsburg, Natural Bridge State Park",
@@ -562,13 +648,19 @@
   "trip": "Great Smoky Mountains (Gatlinburg)",
   "country": "United States of America",
   "state": "Tennessee",
+  "note": "Alum Cave Trail to Mt. LeConte, Clingmans Dome, Cades Cove loop, Roaring Fork Motor Trail",
+  "year": null,
   "tier": "1 - Must do",
   "style": "Hiking / Outdoors",
   "todo": "Alum Cave Trail to Mt. LeConte, Cades Cove loop, Clingmans Dome, Roaring Fork Motor Trail",
   "best": "Mid Oct to early Nov (fall color)",
   "days": 3,
   "cost": 600,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Oct",
+   "Nov"
+  ]
  },
  {
   "place": "Banff",
@@ -578,13 +670,21 @@
   "trip": "Banff & Vancouver",
   "country": "Canada",
   "state": "",
+  "note": "Lake Louise, Moraine Lake, Johnston Canyon, Icefields Parkway",
+  "year": null,
   "tier": "1 - Must do",
   "style": "Hiking / Outdoors",
   "todo": "Lake Louise & Moraine Lake, Icefields Parkway, Johnston Canyon, Stanley Park, Sea-to-Sky drive to Whistler",
   "best": "Late June to mid Sept",
   "days": 8,
   "cost": 3200,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep"
+  ]
  },
  {
   "place": "Vancouver",
@@ -594,13 +694,21 @@
   "trip": "Banff & Vancouver",
   "country": "Canada",
   "state": "",
+  "note": "Stanley Park, Granville Island, Sea-to-Sky drive to Whistler",
+  "year": null,
   "tier": "1 - Must do",
   "style": "Hiking / Outdoors",
   "todo": "Lake Louise & Moraine Lake, Icefields Parkway, Johnston Canyon, Stanley Park, Sea-to-Sky drive to Whistler",
   "best": "Late June to mid Sept",
   "days": 8,
   "cost": 3200,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep"
+  ]
  },
  {
   "place": "Grand Teton",
@@ -610,13 +718,18 @@
   "trip": "Grand Teton & Yellowstone",
   "country": "United States of America",
   "state": "Wyoming",
+  "note": "Cascade Canyon, Jenny Lake, Mormon Row at sunrise",
+  "year": null,
   "tier": "1 - Must do",
   "style": "Camping / Hiking",
   "todo": "Cascade Canyon, Jenny Lake, Old Faithful & Grand Prismatic, Lamar Valley wildlife, Mormon Row",
   "best": "Late September",
   "days": 7,
   "cost": 2800,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Sep"
+  ]
  },
  {
   "place": "Yellowstone",
@@ -626,13 +739,18 @@
   "trip": "Grand Teton & Yellowstone",
   "country": "United States of America",
   "state": "Wyoming",
+  "note": "Old Faithful, Grand Prismatic Spring, Lamar Valley wildlife",
+  "year": null,
   "tier": "1 - Must do",
   "style": "Camping / Hiking",
   "todo": "Cascade Canyon, Jenny Lake, Old Faithful & Grand Prismatic, Lamar Valley wildlife, Mormon Row",
   "best": "Late September",
   "days": 7,
   "cost": 2800,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Sep"
+  ]
  },
  {
   "place": "Lofoten Islands",
@@ -642,13 +760,20 @@
   "trip": "Lofoten Islands & Scandinavia",
   "country": "Norway",
   "state": "",
+  "note": "Reinebringen hike, Reine and Hamnøy fishing villages, kayaking, midnight sun",
+  "year": null,
   "tier": "1 - Must do",
   "style": "Hiking / Scenery",
   "todo": "Reinebringen hike, Reine & Hamnøy fishing villages, kayaking, midnight sun; Copenhagen or Stockholm add-on",
   "best": "June",
   "days": 10,
   "cost": 4500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Jun",
+   "Jul",
+   "Aug"
+  ]
  },
  {
   "place": "Copenhagen",
@@ -658,13 +783,20 @@
   "trip": "Lofoten Islands & Scandinavia",
   "country": "Denmark",
   "state": "",
+  "note": "Nyhavn, Tivoli Gardens, bike the harbor",
+  "year": null,
   "tier": "1 - Must do",
   "style": "Hiking / Scenery",
   "todo": "Reinebringen hike, Reine & Hamnøy fishing villages, kayaking, midnight sun; Copenhagen or Stockholm add-on",
   "best": "June",
   "days": 10,
   "cost": 4500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Jun",
+   "Jul",
+   "Aug"
+  ]
  },
  {
   "place": "Stockholm",
@@ -674,13 +806,20 @@
   "trip": "Lofoten Islands & Scandinavia",
   "country": "Sweden",
   "state": "",
+  "note": "Gamla Stan, Vasa Museum, archipelago ferry",
+  "year": null,
   "tier": "1 - Must do",
   "style": "Hiking / Scenery",
   "todo": "Reinebringen hike, Reine & Hamnøy fishing villages, kayaking, midnight sun; Copenhagen or Stockholm add-on",
   "best": "June",
   "days": 10,
   "cost": 4500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Jun",
+   "Jul",
+   "Aug"
+  ]
  },
  {
   "place": "Helsinki",
@@ -690,13 +829,20 @@
   "trip": "Lofoten Islands & Scandinavia",
   "country": "Finland",
   "state": "",
+  "note": "Suomenlinna fortress, saunas, design district",
+  "year": null,
   "tier": "1 - Must do",
   "style": "Hiking / Scenery",
   "todo": "Reinebringen hike, Reine & Hamnøy fishing villages, kayaking, midnight sun; Copenhagen or Stockholm add-on",
   "best": "June",
   "days": 10,
   "cost": 4500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Jun",
+   "Jul",
+   "Aug"
+  ]
  },
  {
   "place": "Dolomites",
@@ -706,13 +852,18 @@
   "trip": "Dolomites",
   "country": "Italy",
   "state": "",
+  "note": "Val di Funes, Alpe di Siusi, Seceda ridgeline, Tre Cime loop, Lago di Braies, rifugio stays",
+  "year": null,
   "tier": "1 - Must do",
   "style": "Hiking",
   "todo": "Val di Funes, Alpe di Siusi, Seceda ridgeline, Tre Cime di Lavaredo loop, Lago di Braies, rifugio stays",
   "best": "Early September",
   "days": 9,
   "cost": 4000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Sep"
+  ]
  },
  {
   "place": "Galápagos Islands",
@@ -722,13 +873,23 @@
   "trip": "Galápagos & Quito",
   "country": "Ecuador",
   "state": "",
+  "note": "Small-ship cruise or island hopping; snorkel with sea lions and turtles; giant tortoises on Santa Cruz",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Wildlife / Snorkeling",
   "todo": "Small-ship cruise or island hopping, snorkel with sea lions and turtles, giant tortoises on Santa Cruz, Quito old town",
   "best": "Year-round; Dec to May for calmer, warmer water",
   "days": 9,
   "cost": 6000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May"
+  ]
  },
  {
   "place": "Quito",
@@ -738,13 +899,23 @@
   "trip": "Galápagos & Quito",
   "country": "Ecuador",
   "state": "",
+  "note": "Colonial old town, TelefériQo up Pichincha, Middle of the World",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Wildlife / Snorkeling",
   "todo": "Small-ship cruise or island hopping, snorkel with sea lions and turtles, giant tortoises on Santa Cruz, Quito old town",
   "best": "Year-round; Dec to May for calmer, warmer water",
   "days": 9,
   "cost": 6000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May"
+  ]
  },
  {
   "place": "Azores",
@@ -754,13 +925,22 @@
   "trip": "Azores",
   "country": "Portugal",
   "state": "",
+  "note": "Sete Cidades crater lakes, Furnas hot springs, whale watching, Mount Pico",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Hiking / Scenery",
   "todo": "Sete Cidades crater lakes, Furnas hot springs, whale watching, Mount Pico hike",
   "best": "May to September",
   "days": 7,
   "cost": 2500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep"
+  ]
  },
  {
   "place": "Serengeti",
@@ -770,13 +950,21 @@
   "trip": "African Safari",
   "country": "Tanzania",
   "state": "",
+  "note": "Great Migration river crossings, Ngorongoro Crater nearby",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Wildlife",
   "todo": "Great Migration in the Serengeti or Masai Mara, Ngorongoro Crater, Okavango Delta, Kruger + Cape Town",
   "best": "July to October (dry season)",
   "days": 12,
   "cost": 9000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Masai Mara",
@@ -786,13 +974,21 @@
   "trip": "African Safari",
   "country": "Kenya",
   "state": "",
+  "note": "Big cats and the Mara River crossings (Jul to Oct)",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Wildlife",
   "todo": "Great Migration in the Serengeti or Masai Mara, Ngorongoro Crater, Okavango Delta, Kruger + Cape Town",
   "best": "July to October (dry season)",
   "days": 12,
   "cost": 9000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Okavango Delta",
@@ -802,13 +998,21 @@
   "trip": "African Safari",
   "country": "Botswana",
   "state": "",
+  "note": "Mokoro canoe safaris through the delta",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Wildlife",
   "todo": "Great Migration in the Serengeti or Masai Mara, Ngorongoro Crater, Okavango Delta, Kruger + Cape Town",
   "best": "July to October (dry season)",
   "days": 12,
   "cost": 9000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Kruger National Park",
@@ -818,13 +1022,21 @@
   "trip": "African Safari",
   "country": "South Africa",
   "state": "",
+  "note": "Self-drive or lodge safari, Big Five",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Wildlife",
   "todo": "Great Migration in the Serengeti or Masai Mara, Ngorongoro Crater, Okavango Delta, Kruger + Cape Town",
   "best": "July to October (dry season)",
   "days": 12,
   "cost": 9000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Cape Town",
@@ -834,13 +1046,21 @@
   "trip": "African Safari",
   "country": "South Africa",
   "state": "",
+  "note": "Table Mountain, Cape Point, Boulders Beach penguins, Winelands",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Wildlife",
   "todo": "Great Migration in the Serengeti or Masai Mara, Ngorongoro Crater, Okavango Delta, Kruger + Cape Town",
   "best": "July to October (dry season)",
   "days": 12,
   "cost": 9000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Singapore",
@@ -850,13 +1070,22 @@
   "trip": "Southeast Asia",
   "country": "Singapore",
   "state": "",
+  "note": "Hawker centers, Gardens by the Bay, Marina Bay",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Beach / Culture / Food",
   "todo": "Singapore hawker centers, Bangkok & Chiang Mai temples, El Nido island hopping, Bali rice terraces & Uluwatu",
   "best": "November to March (varies by country)",
   "days": 14,
   "cost": 4500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Nov",
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar"
+  ]
  },
  {
   "place": "Kuala Lumpur",
@@ -866,13 +1095,22 @@
   "trip": "Southeast Asia",
   "country": "Malaysia",
   "state": "",
+  "note": "Petronas Towers, Batu Caves, street food",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Beach / Culture / Food",
   "todo": "Singapore hawker centers, Bangkok & Chiang Mai temples, El Nido island hopping, Bali rice terraces & Uluwatu",
   "best": "November to March (varies by country)",
   "days": 14,
   "cost": 4500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Nov",
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar"
+  ]
  },
  {
   "place": "El Nido",
@@ -882,13 +1120,22 @@
   "trip": "Southeast Asia",
   "country": "Philippines",
   "state": "",
+  "note": "Island-hopping tours, lagoons and limestone cliffs",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Beach / Culture / Food",
   "todo": "Singapore hawker centers, Bangkok & Chiang Mai temples, El Nido island hopping, Bali rice terraces & Uluwatu",
   "best": "November to March (varies by country)",
   "days": 14,
   "cost": 4500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Nov",
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar"
+  ]
  },
  {
   "place": "Bali",
@@ -898,13 +1145,22 @@
   "trip": "Southeast Asia",
   "country": "Indonesia",
   "state": "",
+  "note": "Ubud rice terraces, Uluwatu temple and surf beaches",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Beach / Culture / Food",
   "todo": "Singapore hawker centers, Bangkok & Chiang Mai temples, El Nido island hopping, Bali rice terraces & Uluwatu",
   "best": "November to March (varies by country)",
   "days": 14,
   "cost": 4500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Nov",
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar"
+  ]
  },
  {
   "place": "Bangkok",
@@ -914,13 +1170,22 @@
   "trip": "Southeast Asia",
   "country": "Thailand",
   "state": "",
+  "note": "Grand Palace, Wat Pho, Chinatown street food",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Beach / Culture / Food",
   "todo": "Singapore hawker centers, Bangkok & Chiang Mai temples, El Nido island hopping, Bali rice terraces & Uluwatu",
   "best": "November to March (varies by country)",
   "days": 14,
   "cost": 4500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Nov",
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar"
+  ]
  },
  {
   "place": "Chiang Mai",
@@ -930,13 +1195,22 @@
   "trip": "Southeast Asia",
   "country": "Thailand",
   "state": "",
+  "note": "Old City temples, Doi Suthep, night markets",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Beach / Culture / Food",
   "todo": "Singapore hawker centers, Bangkok & Chiang Mai temples, El Nido island hopping, Bali rice terraces & Uluwatu",
   "best": "November to March (varies by country)",
   "days": 14,
   "cost": 4500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Nov",
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar"
+  ]
  },
  {
   "place": "North Cascades",
@@ -946,13 +1220,18 @@
   "trip": "North Cascades & Olympic Peninsula",
   "country": "United States of America",
   "state": "Washington",
+  "note": "Maple Pass loop, Diablo Lake overlook",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Camping / Hiking",
   "todo": "Maple Pass loop & Diablo Lake, Hoh Rainforest, Hurricane Ridge, Rialto Beach, Redwoods",
   "best": "Early September",
   "days": 8,
   "cost": 2500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Sep"
+  ]
  },
  {
   "place": "Olympic National Park",
@@ -962,13 +1241,18 @@
   "trip": "North Cascades & Olympic Peninsula",
   "country": "United States of America",
   "state": "Washington",
+  "note": "Hoh Rainforest, Hurricane Ridge, Rialto Beach",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Camping / Hiking",
   "todo": "Maple Pass loop & Diablo Lake, Hoh Rainforest, Hurricane Ridge, Rialto Beach, Redwoods",
   "best": "Early September",
   "days": 8,
   "cost": 2500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Sep"
+  ]
  },
  {
   "place": "Redwood National Park",
@@ -978,13 +1262,18 @@
   "trip": "North Cascades & Olympic Peninsula",
   "country": "United States of America",
   "state": "California",
+  "note": "Tall Trees Grove, Fern Canyon",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Camping / Hiking",
   "todo": "Maple Pass loop & Diablo Lake, Hoh Rainforest, Hurricane Ridge, Rialto Beach, Redwoods",
   "best": "Early September",
   "days": 8,
   "cost": 2500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Sep"
+  ]
  },
  {
   "place": "Sedona",
@@ -994,13 +1283,23 @@
   "trip": "Arizona & New Mexico",
   "country": "United States of America",
   "state": "Arizona",
+  "note": "Red rock hikes: Cathedral Rock, Devil's Bridge",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Hiking / Road trip",
   "todo": "Grand Canyon rim hikes, Sedona, Antelope Canyon & Horseshoe Bend, White Sands, Santa Fe",
   "best": "Mar to May or Sept to Nov",
   "days": 7,
   "cost": 2000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Mar",
+   "Apr",
+   "May",
+   "Sep",
+   "Oct",
+   "Nov"
+  ]
  },
  {
   "place": "Antelope Canyon",
@@ -1010,13 +1309,23 @@
   "trip": "Arizona & New Mexico",
   "country": "United States of America",
   "state": "Arizona",
+  "note": "Slot canyon tours, Horseshoe Bend nearby",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Hiking / Road trip",
   "todo": "Grand Canyon rim hikes, Sedona, Antelope Canyon & Horseshoe Bend, White Sands, Santa Fe",
   "best": "Mar to May or Sept to Nov",
   "days": 7,
   "cost": 2000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Mar",
+   "Apr",
+   "May",
+   "Sep",
+   "Oct",
+   "Nov"
+  ]
  },
  {
   "place": "White Sands",
@@ -1026,13 +1335,23 @@
   "trip": "Arizona & New Mexico",
   "country": "United States of America",
   "state": "New Mexico",
+  "note": "Gypsum dunes, sunset sledding",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Hiking / Road trip",
   "todo": "Grand Canyon rim hikes, Sedona, Antelope Canyon & Horseshoe Bend, White Sands, Santa Fe",
   "best": "Mar to May or Sept to Nov",
   "days": 7,
   "cost": 2000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Mar",
+   "Apr",
+   "May",
+   "Sep",
+   "Oct",
+   "Nov"
+  ]
  },
  {
   "place": "Santa Fe",
@@ -1042,13 +1361,23 @@
   "trip": "Arizona & New Mexico",
   "country": "United States of America",
   "state": "New Mexico",
+  "note": "Adobe old town, Canyon Road galleries, Meow Wolf",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Hiking / Road trip",
   "todo": "Grand Canyon rim hikes, Sedona, Antelope Canyon & Horseshoe Bend, White Sands, Santa Fe",
   "best": "Mar to May or Sept to Nov",
   "days": 7,
   "cost": 2000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Mar",
+   "Apr",
+   "May",
+   "Sep",
+   "Oct",
+   "Nov"
+  ]
  },
  {
   "place": "San Diego",
@@ -1058,13 +1387,24 @@
   "trip": "Southern California",
   "country": "United States of America",
   "state": "California",
+  "note": "La Jolla Cove, Balboa Park, beaches",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Beach / City",
   "todo": "San Diego & La Jolla, Pacific Coast Highway, Joshua Tree, Los Angeles",
   "best": "April to October",
   "days": 6,
   "cost": 2000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Los Angeles",
@@ -1074,13 +1414,24 @@
   "trip": "Southern California",
   "country": "United States of America",
   "state": "California",
+  "note": "Griffith Observatory, Santa Monica, start of the PCH drive",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Beach / City",
   "todo": "San Diego & La Jolla, Pacific Coast Highway, Joshua Tree, Los Angeles",
   "best": "April to October",
   "days": 6,
   "cost": 2000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Joshua Tree",
@@ -1090,13 +1441,24 @@
   "trip": "Southern California",
   "country": "United States of America",
   "state": "California",
+  "note": "Desert hikes, Skull Rock, stargazing",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Beach / City",
   "todo": "San Diego & La Jolla, Pacific Coast Highway, Joshua Tree, Los Angeles",
   "best": "April to October",
   "days": 6,
   "cost": 2000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Tokyo",
@@ -1106,13 +1468,21 @@
   "trip": "Japan & South Korea",
   "country": "Japan",
   "state": "",
+  "note": "Shibuya, Asakusa, Tsukiji outer market; day trip to Hakone and Mt. Fuji",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Culture / Food / City",
   "todo": "Tokyo, Kyoto temples, Hakone & Mt. Fuji, Osaka food, Seoul palaces & markets, Victoria Peak",
   "best": "Late Mar to Apr (cherry blossoms) or Oct to Nov",
   "days": 12,
   "cost": 5000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Mar",
+   "Apr",
+   "Oct",
+   "Nov"
+  ]
  },
  {
   "place": "Kyoto",
@@ -1122,13 +1492,21 @@
   "trip": "Japan & South Korea",
   "country": "Japan",
   "state": "",
+  "note": "Fushimi Inari, Arashiyama bamboo grove, temples; Osaka food nearby",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Culture / Food / City",
   "todo": "Tokyo, Kyoto temples, Hakone & Mt. Fuji, Osaka food, Seoul palaces & markets, Victoria Peak",
   "best": "Late Mar to Apr (cherry blossoms) or Oct to Nov",
   "days": 12,
   "cost": 5000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Mar",
+   "Apr",
+   "Oct",
+   "Nov"
+  ]
  },
  {
   "place": "Seoul",
@@ -1138,13 +1516,21 @@
   "trip": "Japan & South Korea",
   "country": "South Korea",
   "state": "",
+  "note": "Gyeongbokgung Palace, Bukchon Hanok Village, Gwangjang Market",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Culture / Food / City",
   "todo": "Tokyo, Kyoto temples, Hakone & Mt. Fuji, Osaka food, Seoul palaces & markets, Victoria Peak",
   "best": "Late Mar to Apr (cherry blossoms) or Oct to Nov",
   "days": 12,
   "cost": 5000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Mar",
+   "Apr",
+   "Oct",
+   "Nov"
+  ]
  },
  {
   "place": "Hong Kong",
@@ -1154,13 +1540,21 @@
   "trip": "Japan & South Korea",
   "country": "Hong Kong",
   "state": "",
+  "note": "Victoria Peak, Star Ferry, dim sum",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Culture / Food / City",
   "todo": "Tokyo, Kyoto temples, Hakone & Mt. Fuji, Osaka food, Seoul palaces & markets, Victoria Peak",
   "best": "Late Mar to Apr (cherry blossoms) or Oct to Nov",
   "days": 12,
   "cost": 5000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Mar",
+   "Apr",
+   "Oct",
+   "Nov"
+  ]
  },
  {
   "place": "Queenstown",
@@ -1170,13 +1564,21 @@
   "trip": "New Zealand & Australia",
   "country": "New Zealand",
   "state": "",
+  "note": "Adventure base: hikes, jet boats, Remarkables",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Hiking / Road trip",
   "todo": "NZ South Island: Milford Sound, Queenstown, Mt. Cook; Tongariro Alpine Crossing; Australia revisit",
   "best": "December to March (southern summer)",
   "days": 14,
   "cost": 6500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar"
+  ]
  },
  {
   "place": "Milford Sound",
@@ -1186,13 +1588,21 @@
   "trip": "New Zealand & Australia",
   "country": "New Zealand",
   "state": "",
+  "note": "Fiord cruise or kayak in Fiordland",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Hiking / Road trip",
   "todo": "NZ South Island: Milford Sound, Queenstown, Mt. Cook; Tongariro Alpine Crossing; Australia revisit",
   "best": "December to March (southern summer)",
   "days": 14,
   "cost": 6500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar"
+  ]
  },
  {
   "place": "Tongariro",
@@ -1202,13 +1612,21 @@
   "trip": "New Zealand & Australia",
   "country": "New Zealand",
   "state": "",
+  "note": "Tongariro Alpine Crossing day hike",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Hiking / Road trip",
   "todo": "NZ South Island: Milford Sound, Queenstown, Mt. Cook; Tongariro Alpine Crossing; Australia revisit",
   "best": "December to March (southern summer)",
   "days": 14,
   "cost": 6500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar"
+  ]
  },
  {
   "place": "Guam",
@@ -1218,13 +1636,21 @@
   "trip": "New Zealand & Australia",
   "country": "Guam",
   "state": "",
+  "note": "Beaches and snorkeling stopover",
+  "year": null,
   "tier": "2 - Want to",
   "style": "Hiking / Road trip",
   "todo": "NZ South Island: Milford Sound, Queenstown, Mt. Cook; Tongariro Alpine Crossing; Australia revisit",
   "best": "December to March (southern summer)",
   "days": 14,
   "cost": 6500,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar"
+  ]
  },
  {
   "place": "Rome",
@@ -1234,13 +1660,20 @@
   "trip": "Italy, Greece & Croatia",
   "country": "Italy",
   "state": "",
+  "note": "Colosseum, Vatican, Trastevere",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Culture / Beach",
   "todo": "Rome & Florence, Amalfi Coast, Athens & Santorini, Dubrovnik, Split, Plitvice Lakes",
   "best": "May to June or September",
   "days": 12,
   "cost": 5000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "May",
+   "Jun",
+   "Sep"
+  ]
  },
  {
   "place": "Florence",
@@ -1250,13 +1683,20 @@
   "trip": "Italy, Greece & Croatia",
   "country": "Italy",
   "state": "",
+  "note": "Duomo, Uffizi, Tuscany day trips",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Culture / Beach",
   "todo": "Rome & Florence, Amalfi Coast, Athens & Santorini, Dubrovnik, Split, Plitvice Lakes",
   "best": "May to June or September",
   "days": 12,
   "cost": 5000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "May",
+   "Jun",
+   "Sep"
+  ]
  },
  {
   "place": "Amalfi Coast",
@@ -1266,13 +1706,20 @@
   "trip": "Italy, Greece & Croatia",
   "country": "Italy",
   "state": "",
+  "note": "Positano, Path of the Gods hike, boat to Capri",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Culture / Beach",
   "todo": "Rome & Florence, Amalfi Coast, Athens & Santorini, Dubrovnik, Split, Plitvice Lakes",
   "best": "May to June or September",
   "days": 12,
   "cost": 5000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "May",
+   "Jun",
+   "Sep"
+  ]
  },
  {
   "place": "Athens",
@@ -1282,13 +1729,20 @@
   "trip": "Italy, Greece & Croatia",
   "country": "Greece",
   "state": "",
+  "note": "Acropolis, Plaka",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Culture / Beach",
   "todo": "Rome & Florence, Amalfi Coast, Athens & Santorini, Dubrovnik, Split, Plitvice Lakes",
   "best": "May to June or September",
   "days": 12,
   "cost": 5000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "May",
+   "Jun",
+   "Sep"
+  ]
  },
  {
   "place": "Santorini",
@@ -1298,13 +1752,20 @@
   "trip": "Italy, Greece & Croatia",
   "country": "Greece",
   "state": "",
+  "note": "Oia sunsets, caldera hike from Fira",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Culture / Beach",
   "todo": "Rome & Florence, Amalfi Coast, Athens & Santorini, Dubrovnik, Split, Plitvice Lakes",
   "best": "May to June or September",
   "days": 12,
   "cost": 5000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "May",
+   "Jun",
+   "Sep"
+  ]
  },
  {
   "place": "Dubrovnik",
@@ -1314,13 +1775,20 @@
   "trip": "Italy, Greece & Croatia",
   "country": "Croatia",
   "state": "",
+  "note": "City walls walk, Old Town",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Culture / Beach",
   "todo": "Rome & Florence, Amalfi Coast, Athens & Santorini, Dubrovnik, Split, Plitvice Lakes",
   "best": "May to June or September",
   "days": 12,
   "cost": 5000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "May",
+   "Jun",
+   "Sep"
+  ]
  },
  {
   "place": "Split",
@@ -1330,13 +1798,20 @@
   "trip": "Italy, Greece & Croatia",
   "country": "Croatia",
   "state": "",
+  "note": "Diocletian's Palace; day trip to Plitvice Lakes",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Culture / Beach",
   "todo": "Rome & Florence, Amalfi Coast, Athens & Santorini, Dubrovnik, Split, Plitvice Lakes",
   "best": "May to June or September",
   "days": 12,
   "cost": 5000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "May",
+   "Jun",
+   "Sep"
+  ]
  },
  {
   "place": "Barcelona",
@@ -1346,13 +1821,22 @@
   "trip": "Spain & Monaco",
   "country": "Spain",
   "state": "",
+  "note": "Sagrada Família, Park Güell, Gothic Quarter",
+  "year": null,
   "tier": "3 - Someday",
   "style": "City / Culture / Food",
   "todo": "Barcelona & Sagrada Família, Madrid, Seville, Granada & the Alhambra, Monaco & the Riviera",
   "best": "Apr to June or Sept to Oct",
   "days": 10,
   "cost": 4000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Apr",
+   "May",
+   "Jun",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Madrid",
@@ -1362,13 +1846,22 @@
   "trip": "Spain & Monaco",
   "country": "Spain",
   "state": "",
+  "note": "Prado, Retiro Park, tapas",
+  "year": null,
   "tier": "3 - Someday",
   "style": "City / Culture / Food",
   "todo": "Barcelona & Sagrada Família, Madrid, Seville, Granada & the Alhambra, Monaco & the Riviera",
   "best": "Apr to June or Sept to Oct",
   "days": 10,
   "cost": 4000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Apr",
+   "May",
+   "Jun",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Seville",
@@ -1378,13 +1871,22 @@
   "trip": "Spain & Monaco",
   "country": "Spain",
   "state": "",
+  "note": "Alcázar, cathedral, flamenco",
+  "year": null,
   "tier": "3 - Someday",
   "style": "City / Culture / Food",
   "todo": "Barcelona & Sagrada Família, Madrid, Seville, Granada & the Alhambra, Monaco & the Riviera",
   "best": "Apr to June or Sept to Oct",
   "days": 10,
   "cost": 4000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Apr",
+   "May",
+   "Jun",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Granada",
@@ -1394,13 +1896,22 @@
   "trip": "Spain & Monaco",
   "country": "Spain",
   "state": "",
+  "note": "The Alhambra, Albaicín viewpoints",
+  "year": null,
   "tier": "3 - Someday",
   "style": "City / Culture / Food",
   "todo": "Barcelona & Sagrada Família, Madrid, Seville, Granada & the Alhambra, Monaco & the Riviera",
   "best": "Apr to June or Sept to Oct",
   "days": 10,
   "cost": 4000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Apr",
+   "May",
+   "Jun",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Monaco",
@@ -1410,13 +1921,22 @@
   "trip": "Spain & Monaco",
   "country": "Monaco",
   "state": "",
+  "note": "Monte Carlo and a French Riviera day trip",
+  "year": null,
   "tier": "3 - Someday",
   "style": "City / Culture / Food",
   "todo": "Barcelona & Sagrada Família, Madrid, Seville, Granada & the Alhambra, Monaco & the Riviera",
   "best": "Apr to June or Sept to Oct",
   "days": 10,
   "cost": 4000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Apr",
+   "May",
+   "Jun",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "San Juan",
@@ -1426,13 +1946,22 @@
   "trip": "Caribbean",
   "country": "Puerto Rico",
   "state": "",
+  "note": "Old San Juan, El Yunque rainforest, bioluminescent bay",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Beach / Cruise",
   "todo": "Old San Juan, El Yunque rainforest, bioluminescent bay, Punta Cana beaches, or a cruise",
   "best": "December to April",
   "days": 5,
   "cost": 1800,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr"
+  ]
  },
  {
   "place": "Punta Cana",
@@ -1442,13 +1971,22 @@
   "trip": "Caribbean",
   "country": "Dominican Rep.",
   "state": "",
+  "note": "Beach resort time",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Beach / Cruise",
   "todo": "Old San Juan, El Yunque rainforest, bioluminescent bay, Punta Cana beaches, or a cruise",
   "best": "December to April",
   "days": 5,
   "cost": 1800,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr"
+  ]
  },
  {
   "place": "Havana",
@@ -1458,13 +1996,22 @@
   "trip": "Caribbean",
   "country": "Cuba",
   "state": "",
+  "note": "Old Havana, classic cars, Malecón",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Beach / Cruise",
   "todo": "Old San Juan, El Yunque rainforest, bioluminescent bay, Punta Cana beaches, or a cruise",
   "best": "December to April",
   "days": 5,
   "cost": 1800,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr"
+  ]
  },
  {
   "place": "Arenal",
@@ -1474,13 +2021,22 @@
   "trip": "Costa Rica, Panama & Belize",
   "country": "Costa Rica",
   "state": "",
+  "note": "Arenal volcano, hot springs; Monteverde cloud forest nearby",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Wildlife / Adventure / Beach",
   "todo": "Arenal volcano & hot springs, Monteverde cloud forest, Manuel Antonio, Panama Canal, Belize reef snorkeling",
   "best": "December to April (dry season)",
   "days": 9,
   "cost": 3000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr"
+  ]
  },
  {
   "place": "Manuel Antonio",
@@ -1490,13 +2046,22 @@
   "trip": "Costa Rica, Panama & Belize",
   "country": "Costa Rica",
   "state": "",
+  "note": "Beaches and wildlife in the national park",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Wildlife / Adventure / Beach",
   "todo": "Arenal volcano & hot springs, Monteverde cloud forest, Manuel Antonio, Panama Canal, Belize reef snorkeling",
   "best": "December to April (dry season)",
   "days": 9,
   "cost": 3000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr"
+  ]
  },
  {
   "place": "Panama City",
@@ -1506,13 +2071,22 @@
   "trip": "Costa Rica, Panama & Belize",
   "country": "Panama",
   "state": "",
+  "note": "Panama Canal at Miraflores, Casco Viejo",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Wildlife / Adventure / Beach",
   "todo": "Arenal volcano & hot springs, Monteverde cloud forest, Manuel Antonio, Panama Canal, Belize reef snorkeling",
   "best": "December to April (dry season)",
   "days": 9,
   "cost": 3000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr"
+  ]
  },
  {
   "place": "San Pedro (Belize)",
@@ -1522,13 +2096,22 @@
   "trip": "Costa Rica, Panama & Belize",
   "country": "Belize",
   "state": "",
+  "note": "Belize Barrier Reef snorkeling, Hol Chan reserve",
+  "year": null,
   "tier": "3 - Someday",
   "style": "Wildlife / Adventure / Beach",
   "todo": "Arenal volcano & hot springs, Monteverde cloud forest, Manuel Antonio, Panama Canal, Belize reef snorkeling",
   "best": "December to April (dry season)",
   "days": 9,
   "cost": 3000,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr"
+  ]
  },
  {
   "place": "Montreal",
@@ -1538,13 +2121,23 @@
   "trip": "Montreal & Toronto",
   "country": "Canada",
   "state": "",
+  "note": "Old Montreal, Mont-Royal, food scene",
+  "year": null,
   "tier": "3 - Someday",
   "style": "City",
   "todo": "Old Montreal, Mont-Royal, food scene; CN Tower, Distillery District; Niagara Falls",
   "best": "May to October",
   "days": 5,
   "cost": 1800,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Toronto",
@@ -1554,13 +2147,23 @@
   "trip": "Montreal & Toronto",
   "country": "Canada",
   "state": "",
+  "note": "CN Tower, Distillery District",
+  "year": null,
   "tier": "3 - Someday",
   "style": "City",
   "todo": "Old Montreal, Mont-Royal, food scene; CN Tower, Distillery District; Niagara Falls",
   "best": "May to October",
   "days": 5,
   "cost": 1800,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
  },
  {
   "place": "Niagara Falls",
@@ -1570,12 +2173,33 @@
   "trip": "Montreal & Toronto",
   "country": "Canada",
   "state": "",
+  "note": "Falls boat tour, day trip from Toronto",
+  "year": null,
   "tier": "3 - Someday",
   "style": "City",
   "todo": "Old Montreal, Mont-Royal, food scene; CN Tower, Distillery District; Niagara Falls",
   "best": "May to October",
   "days": 5,
   "cost": 1800,
-  "plan": "Idea"
+  "plan": "Idea",
+  "months": [
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct"
+  ]
+ },
+ {
+  "place": "New Jersey",
+  "lat": 40.0583,
+  "lng": -74.4057,
+  "status": "Lived",
+  "trip": "",
+  "country": "United States of America",
+  "state": "New Jersey",
+  "note": "Lived here",
+  "year": null
  }
 ]
