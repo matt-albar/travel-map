@@ -8,12 +8,44 @@ Usage:
   python scripts/build_places.py               # fetch from Google
   python scripts/build_places.py --local DIR   # read DIR/<tab name>.csv instead
 """
-import csv, io, json, os, sys, urllib.parse, urllib.request
+import csv, io, json, os, re, sys, urllib.parse, urllib.request
 
 SHEET_ID = os.environ.get("SHEET_ID", "1_hInQVdeuf4L27VEYTx7Cj_JPHW4yDZOSemC85sR7rc")
 OUT = os.path.join(os.path.dirname(__file__), "..", "site", "places.json")
 # The map shapes name a few countries differently from the sheet.
 COUNTRY_NAMES = {"United States": "United States of America", "Dominican Republic": "Dominican Rep."}
+PHOTO_DIR = os.path.join(os.path.dirname(__file__), "..", "site", "photos")
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def month_list(text):
+    """'Oct, Nov' or 'Dec–Apr' or 'Mar, Apr, Sep–Nov' -> list of 3-letter months."""
+    out = []
+    for part in text.split(","):
+        ends = [m.strip()[:3].title() for m in re.split(r"\s*[-–—]\s*|\s+to\s+", part.strip()) if m.strip()]
+        ends = [m for m in ends if m in MONTHS]
+        if len(ends) == 2:
+            i, j = MONTHS.index(ends[0]), MONTHS.index(ends[1])
+            while True:
+                out.append(MONTHS[i])
+                if i == j:
+                    break
+                i = (i + 1) % 12
+        elif ends:
+            out.append(ends[0])
+    return list(dict.fromkeys(out))
+
+
+def photo_for(trip, url):
+    """A photo in site/photos/<trip-slug>.jpg wins; otherwise a direct https image URL from the sheet."""
+    for ext in (".jpg", ".jpeg", ".webp", ".png"):
+        if os.path.exists(os.path.join(PHOTO_DIR, slug(trip) + ext)):
+            return "photos/" + slug(trip) + ext
+    return url if url.startswith("https://") else ""
 
 
 def read_tab(name, local_dir=None):
@@ -49,12 +81,14 @@ def main():
         t = r.get("Trip")
         if not t:
             continue
-        d = trips.setdefault(t, {"months": [], "purpose": [], "highlights": [], "album": ""})
+        d = trips.setdefault(t, {"months": [], "purpose": [], "highlights": [], "album": "", "memory": "", "photo": ""})
         for key, col in (("months", "Month"), ("purpose", "Purpose"), ("highlights", "Highlights")):
             v = r.get(col, "")
             if v and v not in d[key]:
                 d[key].append(v)
         d["album"] = d["album"] or r.get("Photo Album Link", "")
+        d["memory"] = d["memory"] or r.get("Memory (shown on site)", "")
+        d["photo"] = d["photo"] or r.get("Cover Photo URL", "")
 
     dests = {r["Destination"]: r for r in back if r.get("Destination")}
 
@@ -72,13 +106,14 @@ def main():
             t = trips[link]
             m = t["months"]
             d.update(when=m[0] if len(m) == 1 else f"{m[-1]} to {m[0]}", purpose=" and ".join(t["purpose"]),
-                     highlights="; ".join(t["highlights"]), album=t["album"])
+                     highlights="; ".join(t["highlights"]), album=t["album"],
+                     memory=t["memory"], photo=photo_for(link, t["photo"]))
         if link in dests:
             b = dests[link]
             d.update(tier=b.get("Tier", ""), style=b.get("Trip Style", ""), todo=b.get("Top Things to Do", ""),
                      best=b.get("Best Time to Go", ""), days=num(b.get("Ideal Days", "")),
                      cost=num(b.get("Est. Cost per Person (USD)", "")), plan=b.get("Status", ""),
-                     months=[m.strip()[:3].title() for m in b.get("Best Months", "").split(",") if m.strip()])
+                     target=num(b.get("Target Year", "")), months=month_list(b.get("Best Months", "")))
         out.append(d)
 
     if not out:

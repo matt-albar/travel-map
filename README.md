@@ -35,3 +35,9 @@ The site leaves out the History tab's Est. Cost and Notes columns.
 - `site/d3.min.js`, `site/topojson-client.min.js`: vendored libraries (BSD/ISC licensed)
 
 To preview locally: `cd site && python -m http.server`, then open http://localhost:8000.
+
+## Trip photos and memories
+
+- **Memory (shown on site)** in Travel History: one line per trip, shown in the trip and pin popups.
+- **Cover photo:** run `python scripts/add_photo.py "<Trip>" photo.jpg`. It strips GPS and camera data and saves `site/photos/<trip>.jpg`, which wins over the sheet's **Cover Photo URL** column.
+- Trips without a memory or photo just don't show one.
