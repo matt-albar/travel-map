@@ -274,7 +274,10 @@ Promise.all(['countries-50m.json','states-10m.json','places.json'].map(f=>fetch(
  M=[...by.values()].sort((a,b)=>(a.es.some(e=>!isB(e)))-(b.es.some(e=>!isB(e))));
  const ys=E.filter(e=>e.year!=null).map(e=>e.year);Y0=Math.min(...ys);Y1=Math.max(...ys);Y=Y1;
  yrIn.min=Y0;yrIn.max=Y1;yrIn.step=1;yrIn.value=Y1;yo.value=Y1;
- const cf=topojson.feature(w,w.objects.countries).features.filter(f=>f.properties.name!=='Antarctica');FC={type:'FeatureCollection',features:cf};
+ const cf=topojson.feature(w,w.objects.countries).features;
+ // Frame the map on the inhabited continents, plus the Antarctic Peninsula when a pin is there; the rest of Antarctica runs off the bottom edge.
+ const south=Math.min(-56,...E.map(e=>e.lat).filter(l=>l<-56).map(l=>l-3));
+ FC={type:'FeatureCollection',features:[...cf.filter(f=>f.properties.name!=='Antarctica'),{type:'Feature',geometry:{type:'Point',coordinates:[-63,south]}}]};
  gl.selectAll('path').data(cf).join('path');
  gs.selectAll('path').data(topojson.feature(s,s.objects.states).features).join('path');
  const mk=gp.selectAll('g.mk').data(M).join('g').attr('class','mk').attr('role','button')
