@@ -14,6 +14,7 @@ SHEET_ID = os.environ.get("SHEET_ID", "1_hInQVdeuf4L27VEYTx7Cj_JPHW4yDZOSemC85sR
 OUT = os.path.join(os.path.dirname(__file__), "..", "site", "places.json")
 # The map shapes name a few countries differently from the sheet.
 COUNTRY_NAMES = {"United States": "United States of America", "Dominican Republic": "Dominican Rep."}
+TAB_GIDS = {"Map Points": 300, "Travel History": 1992344951, "Travel Backlog": 2071932707}
 PHOTO_DIR = os.path.join(os.path.dirname(__file__), "..", "site", "photos")
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -53,10 +54,19 @@ def read_tab(name, local_dir=None):
         with open(os.path.join(local_dir, name + ".csv"), encoding="utf-8") as f:
             text = f.read()
     else:
-        url = (f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet="
-               + urllib.parse.quote(name))
-        with urllib.request.urlopen(url, timeout=60) as r:
-            text = r.read().decode("utf-8")
+        # The export endpoint reflects edits right away; the gviz endpoint can serve a stale copy for days.
+        urls = [f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv&gid={TAB_GIDS[name]}"] if name in TAB_GIDS else []
+        urls.append(f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=" + urllib.parse.quote(name))
+        for i, url in enumerate(urls):
+            try:
+                with urllib.request.urlopen(url, timeout=60) as r:
+                    text = r.read().decode("utf-8")
+                if not text.lstrip().startswith("<"):
+                    break
+            except Exception as e:
+                if i == len(urls) - 1:
+                    raise
+                print(f"warning: {name}: export failed ({e}); trying gviz", file=sys.stderr)
         if text.lstrip().startswith("<"):
             raise RuntimeError(f"Google returned a web page for '{name}'. Is the sheet shared as 'Anyone with the link can view'?")
     return [{k.strip(): (v or "").strip() for k, v in row.items()} for row in csv.DictReader(io.StringIO(text))]
