@@ -2349,5 +2349,31 @@
   "state": "New Jersey",
   "note": "Lived here",
   "year": null
+ },
+ {
+  "place": "Antarctic Peninsula",
+  "lat": -64.85,
+  "lng": -62.88,
+  "status": "Backlog",
+  "trip": "Antarctica",
+  "country": "Antarctica",
+  "state": "",
+  "note": "Paradise Bay and the Lemaire Channel: gentoo penguins, humpback whales, glaciers calving into the bay",
+  "year": null,
+  "tier": "2 - Want to",
+  "style": "Expedition cruise / Wildlife",
+  "todo": "Drake Passage crossing, zodiac landings in the South Shetlands and on the Peninsula, penguin colonies, whales and icebergs in Paradise Bay and the Lemaire Channel; optional kayaking or a night camping on the ice",
+  "best": "Nov to Mar (penguin chicks Dec to Jan, most whales Feb to Mar)",
+  "days": 13,
+  "cost": 13000,
+  "plan": "Idea",
+  "target": null,
+  "months": [
+   "Nov",
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar"
+  ]
  }
 ]
