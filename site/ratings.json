@@ -1,0 +1,347 @@
+{
+ "criteria": [
+  {
+   "name": "Enjoyment",
+   "weight": 2,
+   "covers": "How much you liked the trip overall, whatever the details"
+  },
+  {
+   "name": "Things to do",
+   "weight": 1,
+   "covers": "Range and quality of sights, activities and nightlife"
+  },
+  {
+   "name": "Food & drink",
+   "weight": 0.5,
+   "covers": "Quality and variety of meals, at any price"
+  },
+  {
+   "name": "Scenery & atmosphere",
+   "weight": 1,
+   "covers": "Landscape, architecture and the feel of the place"
+  },
+  {
+   "name": "Getting around",
+   "weight": 1,
+   "covers": "Ease of moving about once there: walking, transit, driving, language. Leave out the trip from home."
+  },
+  {
+   "name": "Value for cost",
+   "weight": 1,
+   "covers": "What you got for what you spent. An expensive trip can still earn an A."
+  }
+ ],
+ "scale": [
+  {
+   "grade": "A",
+   "meaning": "Excellent"
+  },
+  {
+   "grade": "B",
+   "meaning": "Good"
+  },
+  {
+   "grade": "C",
+   "meaning": "Average"
+  },
+  {
+   "grade": "D",
+   "meaning": "Below average"
+  },
+  {
+   "grade": "F",
+   "meaning": "Poor"
+  }
+ ],
+ "trips": [
+  {
+   "trip": "Portugal",
+   "when": "Sep 2026",
+   "sort": "2026-09",
+   "where": "Lisbon, Porto",
+   "purpose": "Vacation",
+   "overall": "D",
+   "score": 1.38,
+   "grades": {
+    "Enjoyment": "D",
+    "Things to do": "F",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "B",
+    "Getting around": "C",
+    "Value for cost": "D"
+   },
+   "again": "No",
+   "did": "Lisbon: São Jorge Castle, Jerónimos Monastery, Monument to the Discoveries, Praça do Comércio, Senhora do Monte and São Pedro de Alcântara viewpoints. Day trip to Sintra (National Palace, Pena Palace) and Cascais. Porto: Bolhão Market, Vila Nova de Gaia riverfront",
+   "summary": ""
+  },
+  {
+   "trip": "Pittsburgh wedding",
+   "when": "May 2026",
+   "sort": "2026-05",
+   "where": "Pittsburgh",
+   "purpose": "Wedding",
+   "overall": "B",
+   "score": 3.23,
+   "grades": {
+    "Enjoyment": "A",
+    "Things to do": "B",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "B",
+    "Getting around": "B",
+    "Value for cost": "B"
+   },
+   "again": "Yes",
+   "did": "Brother's graduation at Duquesne University (UPMC Cooper Fieldhouse), Mount Washington, SouthSide Works, The Waterfront in Homestead",
+   "summary": ""
+  },
+  {
+   "trip": "Iceland",
+   "when": "May 2025",
+   "sort": "2025-05",
+   "where": "Reykjavík",
+   "purpose": "Vacation",
+   "overall": "A",
+   "score": 3.69,
+   "grades": {
+    "Enjoyment": "A",
+    "Things to do": "A",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "A",
+    "Getting around": "B",
+    "Value for cost": "A"
+   },
+   "again": "Yes",
+   "did": "Reykjavík: Hallgrímskirkja, puffin-watching boat trip from the Old Harbour. Golden Circle: Þingvellir, Geysir, Gullfoss, Kerið crater. South coast: Seljalandsfoss, Vík, Jökulsárlón glacier lagoon. Blue Lagoon",
+   "summary": ""
+  },
+  {
+   "trip": "Benelux",
+   "when": "Sep 2023",
+   "sort": "2023-09",
+   "where": "Amsterdam; Luxembourg; Brussels",
+   "purpose": "Vacation",
+   "overall": "B",
+   "score": 3.08,
+   "grades": {
+    "Enjoyment": "B",
+    "Things to do": "B",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "B",
+    "Getting around": "A",
+    "Value for cost": "B"
+   },
+   "again": "Maybe",
+   "did": "Brussels: Atomium. Day trips to Ghent (Gravensteen castle), Bruges (Markt), Luxembourg City and Dinant. Amsterdam: Anne Frank House, Van Gogh Museum, Rijksmuseum, Royal Palace, Body Worlds, Gassan Diamonds, Vondelpark. Day trip to Zaanse Schans, Volendam, Marken and Edam",
+   "summary": ""
+  },
+  {
+   "trip": "Orlando",
+   "when": "Oct 2021",
+   "sort": "2021-10",
+   "where": "Orlando",
+   "purpose": "Vacation",
+   "overall": "B",
+   "score": 2.69,
+   "grades": {
+    "Enjoyment": "A",
+    "Things to do": "A",
+    "Food & drink": "D",
+    "Scenery & atmosphere": "D",
+    "Getting around": "C",
+    "Value for cost": "C"
+   },
+   "again": "Yes",
+   "did": "Universal Studios, CityWalk, Volcano Bay, Magic Kingdom, Hollywood Studios, Disney Springs, Legoland",
+   "summary": ""
+  },
+  {
+   "trip": "Peru",
+   "when": "Jun 2019",
+   "sort": "2019-06",
+   "where": "Cusco",
+   "purpose": "Vacation",
+   "overall": "B",
+   "score": 2.85,
+   "grades": {
+    "Enjoyment": "A",
+    "Things to do": "B",
+    "Food & drink": "B",
+    "Scenery & atmosphere": "A",
+    "Getting around": "F",
+    "Value for cost": "C"
+   },
+   "again": "",
+   "did": "Machu Picchu (two days, including the Sun Gate). Sacred Valley: Pisac, Ollantaytambo. Cusco: Qorikancha",
+   "summary": ""
+  },
+  {
+   "trip": "Hawaii",
+   "when": "Aug 2018",
+   "sort": "2018-08",
+   "where": "O'ahu, Maui",
+   "purpose": "Vacation",
+   "overall": "B",
+   "score": 2.92,
+   "grades": {
+    "Enjoyment": "B",
+    "Things to do": "A",
+    "Food & drink": "A",
+    "Scenery & atmosphere": "A",
+    "Getting around": "C",
+    "Value for cost": "D"
+   },
+   "again": "",
+   "did": "O'ahu: Ko Olina, Hale'iwa on the North Shore. Maui: Road to Hana (Twin Falls, Pua'a Ka'a Falls, Wai'ānapanapa State Park, Hana), boat trip to Molokini and the Mākena coast, Kā'anapali area",
+   "summary": ""
+  },
+  {
+   "trip": "Hilton Head",
+   "when": "Aug 2017",
+   "sort": "2017-08",
+   "where": "Hilton Head Island",
+   "purpose": "Vacation",
+   "overall": "B",
+   "score": 2.73,
+   "grades": {
+    "Enjoyment": "B",
+    "Things to do": "C",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "B",
+    "Getting around": "B"
+   },
+   "again": "",
+   "did": "Beach, Old Oyster Factory",
+   "summary": ""
+  },
+  {
+   "trip": "Australia",
+   "when": "Jul 2015",
+   "sort": "2015-07",
+   "where": "Sydney; Gold Coast; Cairns, Port Douglas",
+   "purpose": "Vacation, School trip",
+   "overall": "",
+   "score": null,
+   "grades": {},
+   "again": "",
+   "did": "Sydney: city, Blue Mountains. Gold Coast: beach, mountains, Australia Zoo. Cairns and Port Douglas: scuba diving on the Great Barrier Reef, Mossman Gorge, Cape Tribulation, Daintree Rainforest.",
+   "summary": ""
+  },
+  {
+   "trip": "UK field trip",
+   "when": "Apr 2012",
+   "sort": "2012-04",
+   "where": "Edinburgh; London, Shrewsbury",
+   "purpose": "School trip",
+   "overall": "",
+   "score": null,
+   "grades": {},
+   "again": "",
+   "did": "Tower of London, London Eye, West End show (Shrek), gardens. Stop outside Manchester stadium. Band performance in Edinburgh castle.",
+   "summary": ""
+  },
+  {
+   "trip": "Vermont",
+   "when": "Jul 2011",
+   "sort": "2011-07",
+   "where": "Burlington",
+   "purpose": "Vacation",
+   "overall": "",
+   "score": null,
+   "grades": {},
+   "again": "",
+   "did": "Hikes, gondola rides, von Trapp family hotel.",
+   "summary": ""
+  },
+  {
+   "trip": "Alaska cruise",
+   "when": "Jul 2010",
+   "sort": "2010-07",
+   "where": "Anchorage, Juneau, Ketchikan, Skagway",
+   "purpose": "Vacation",
+   "overall": "",
+   "score": null,
+   "grades": {},
+   "again": "",
+   "did": "Cruise, glaciers, White Pass from Skagway",
+   "summary": ""
+  },
+  {
+   "trip": "Ohio",
+   "when": "Aug 2008",
+   "sort": "2008-08",
+   "where": "Cleveland, Canton",
+   "purpose": "Vacation",
+   "overall": "",
+   "score": null,
+   "grades": {},
+   "again": "",
+   "did": "Cedar Point, Halls of Fame, family visit",
+   "summary": ""
+  },
+  {
+   "trip": "Orlando field trip",
+   "when": "Apr 2008",
+   "sort": "2008-04",
+   "where": "Orlando",
+   "purpose": "School trip",
+   "overall": "",
+   "score": null,
+   "grades": {},
+   "again": "",
+   "did": "Universal Studios, Disney",
+   "summary": ""
+  },
+  {
+   "trip": "Las Vegas & Grand Canyon",
+   "when": "Jul 2006",
+   "sort": "2006-07",
+   "where": "Las Vegas",
+   "purpose": "Vacation",
+   "overall": "",
+   "score": null,
+   "grades": {},
+   "again": "",
+   "did": "Grand Canyon",
+   "summary": ""
+  },
+  {
+   "trip": "Outer Banks",
+   "when": "Jul 2005",
+   "sort": "2005-07",
+   "where": "Outer Banks",
+   "purpose": "Vacation",
+   "overall": "",
+   "score": null,
+   "grades": {},
+   "again": "",
+   "did": "Beach house",
+   "summary": ""
+  },
+  {
+   "trip": "Boston",
+   "when": "Nov 2004",
+   "sort": "2004-11",
+   "where": "Boston",
+   "purpose": "Vacation",
+   "overall": "",
+   "score": null,
+   "grades": {},
+   "again": "",
+   "did": "Star Wars exhibit at museum",
+   "summary": ""
+  },
+  {
+   "trip": "Virginia",
+   "when": "Jul 2003",
+   "sort": "2003-07",
+   "where": "Williamsburg, Natural Bridge, Roanoke",
+   "purpose": "Vacation",
+   "overall": "",
+   "score": null,
+   "grades": {},
+   "again": "",
+   "did": "Williamsburg, Natural Bridge State Park",
+   "summary": ""
+  }
+ ]
+}
