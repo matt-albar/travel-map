@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--navc:light-dark(#0b716d,#5cc4be);
 --bg:light-dark(#f6f8f9,#0d171d);--ink:light-dark(#14232b,#e6eef1);--mute:light-dark(#56666e,#9aacb4);
 --seen:#0f8a85;--link:light-dark(#0b716d,#5cc4be);--card:light-dark(#ffffff,#152229);--line:light-dark(#d5dde1,#2a3b44);
 --A:#0b716d;--B:#4a7526;--C:#80620a;--D:#ad4a17;--F:#9c1f1f}
@@ -21,9 +21,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
 header,main,footer{max-width:900px;margin:0 auto;padding:0 16px}
 header{padding-top:24px}
-nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 14px}
-nav a{color:var(--mute);text-decoration:none;font-weight:500;padding:8px 0;border-bottom:3px solid transparent}
-nav a[aria-current]{color:var(--ink);border-color:var(--seen)}nav a:hover{color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--navc);color:var(--navc);background:var(--card);text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}nav a[aria-current]{background:#0b716d;border-color:#0b716d;color:#fff}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 8px}
 .sub{color:var(--mute);margin:0 0 18px}
 a{color:var(--link)}
@@ -56,7 +56,7 @@ footer{color:var(--mute);font-size:14px;padding-top:20px;padding-bottom:28px}
 </head>
 <body>
 <header>
-<nav aria-label="Pages"><a href="./">Map</a><a href="trips.html" aria-current="page">My travel history</a></nav>
+<nav aria-label="Pages"><a href="./">Map</a><a href="trips.html" aria-current="page">My travel history and grades</a></nav>
 <h1>My travel history</h1>
 <p class="sub" id="sub">What I did on each trip, and the grade I gave it.</p>
 </header>
@@ -71,7 +71,7 @@ footer{color:var(--mute);font-size:14px;padding-top:20px;padding-bottom:28px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tripId=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const weight=w=>w===2?'counts double':w===.5?'counts half':w===1||w==null?'':`counts ${w}×`;
+const share=c=>{const all=D.criteria.reduce((n,c)=>n+(c.weight||0),0);return all?Math.round(100*(c.weight||0)/all)+'% of the grade':''};
 // "Lisbon: castle, tram. Porto: market" becomes one line per place, with the place in bold.
 const did=t=>t.split(/(?<=[^.\s]{2}\.)\s+(?=\S)/).map(s=>{const m=s.match(/^([^:.]{2,40}):\s+(.*)$/s);return `<p>${m?`<strong>${esc(m[1])}:</strong> ${esc(m[2])}`:esc(s)}</p>`}).join('');
 const again={Yes:"I'd go again.",Maybe:'I might go again.',No:"I wouldn't go again."};
@@ -93,7 +93,7 @@ $('new').onclick=()=>draw(false);$('best').onclick=()=>draw(true);
 fetch('ratings.json').then(r=>{if(!r.ok)throw new Error('ratings.json');return r.json()}).then(d=>{
  D=d;const n=d.trips.filter(t=>t.overall).length,all=d.trips.length;
  $('sub').textContent=`What I did on ${all} trips, and the grades I gave them.`+(n<all?` ${n} graded so far.`:'');
- $('how').innerHTML='<dl>'+d.criteria.map(c=>`<div><dt>${esc(c.name)}${weight(c.weight)?`<small>${weight(c.weight)}</small>`:''}</dt><dd>${esc(c.covers)}</dd></div>`).join('')+'</dl>'+
+ $('how').innerHTML='<dl>'+d.criteria.map(c=>`<div><dt>${esc(c.name)}<small>${share(c)}</small></dt><dd>${esc(c.covers)}</dd></div>`).join('')+'</dl>'+
   `<p class="scale">${d.scale.map(s=>`${esc(s.grade)}: ${esc(s.meaning.toLowerCase())}`).join(', ')}. The overall grade is the weighted average of the criteria I graded.</p>`;
  draw(false);
  const el=location.hash&&$(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView();
