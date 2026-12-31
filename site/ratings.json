@@ -2,12 +2,12 @@
  "criteria": [
   {
    "name": "Enjoyment",
-   "weight": 2,
+   "weight": 3,
    "covers": "How much you liked the trip overall, whatever the details"
   },
   {
    "name": "Things to do",
-   "weight": 1,
+   "weight": 2,
    "covers": "Range and quality of sights, activities and nightlife"
   },
   {
@@ -17,12 +17,12 @@
   },
   {
    "name": "Scenery & atmosphere",
-   "weight": 1,
+   "weight": 2,
    "covers": "Landscape, architecture and the feel of the place"
   },
   {
    "name": "Getting around",
-   "weight": 1,
+   "weight": 0.75,
    "covers": "Ease of moving about once there: walking, transit, driving, language. Leave out the trip from home."
   },
   {
@@ -61,7 +61,7 @@
    "where": "Lisbon, Porto",
    "purpose": "Vacation",
    "overall": "D",
-   "score": 1.38,
+   "score": 1.35,
    "grades": {
     "Enjoyment": "D",
     "Things to do": "F",
@@ -81,13 +81,13 @@
    "where": "Pittsburgh",
    "purpose": "Wedding",
    "overall": "B",
-   "score": 3.23,
+   "score": 3.19,
    "grades": {
     "Enjoyment": "A",
     "Things to do": "B",
     "Food & drink": "C",
     "Scenery & atmosphere": "B",
-    "Getting around": "B",
+    "Getting around": "C",
     "Value for cost": "B"
    },
    "again": "Yes",
@@ -101,13 +101,13 @@
    "where": "Reykjavík",
    "purpose": "Vacation",
    "overall": "A",
-   "score": 3.69,
+   "score": 3.73,
    "grades": {
     "Enjoyment": "A",
     "Things to do": "A",
     "Food & drink": "C",
     "Scenery & atmosphere": "A",
-    "Getting around": "B",
+    "Getting around": "C",
     "Value for cost": "A"
    },
    "again": "Yes",
@@ -121,7 +121,7 @@
    "where": "Amsterdam; Luxembourg; Brussels",
    "purpose": "Vacation",
    "overall": "B",
-   "score": 3.08,
+   "score": 3.03,
    "grades": {
     "Enjoyment": "B",
     "Things to do": "B",
@@ -140,8 +140,8 @@
    "sort": "2021-10",
    "where": "Orlando",
    "purpose": "Vacation",
-   "overall": "B",
-   "score": 2.69,
+   "overall": "C",
+   "score": 2.81,
    "grades": {
     "Enjoyment": "A",
     "Things to do": "A",
@@ -161,7 +161,7 @@
    "where": "Cusco",
    "purpose": "Vacation",
    "overall": "B",
-   "score": 2.85,
+   "score": 3.19,
    "grades": {
     "Enjoyment": "A",
     "Things to do": "B",
@@ -170,7 +170,7 @@
     "Getting around": "F",
     "Value for cost": "C"
    },
-   "again": "",
+   "again": "Maybe",
    "did": "Machu Picchu (two days, including the Sun Gate). Sacred Valley: Pisac, Ollantaytambo. Cusco: Qorikancha",
    "summary": ""
   },
@@ -181,16 +181,16 @@
    "where": "O'ahu, Maui",
    "purpose": "Vacation",
    "overall": "B",
-   "score": 2.92,
+   "score": 3.14,
    "grades": {
     "Enjoyment": "B",
     "Things to do": "A",
-    "Food & drink": "A",
+    "Food & drink": "B",
     "Scenery & atmosphere": "A",
     "Getting around": "C",
     "Value for cost": "D"
    },
-   "again": "",
+   "again": "Yes",
    "did": "O'ahu: Ko Olina, Hale'iwa on the North Shore. Maui: Road to Hana (Twin Falls, Pua'a Ka'a Falls, Wai'ānapanapa State Park, Hana), boat trip to Molokini and the Mākena coast, Kā'anapali area",
    "summary": ""
   },
@@ -200,16 +200,17 @@
    "sort": "2017-08",
    "where": "Hilton Head Island",
    "purpose": "Vacation",
-   "overall": "B",
-   "score": 2.73,
+   "overall": "C",
+   "score": 2.62,
    "grades": {
     "Enjoyment": "B",
     "Things to do": "C",
     "Food & drink": "C",
     "Scenery & atmosphere": "B",
-    "Getting around": "B"
+    "Getting around": "B",
+    "Value for cost": "C"
    },
-   "again": "",
+   "again": "No",
    "did": "Beach, Old Oyster Factory",
    "summary": ""
   },
@@ -219,10 +220,17 @@
    "sort": "2015-07",
    "where": "Sydney; Gold Coast; Cairns, Port Douglas",
    "purpose": "Vacation, School trip",
-   "overall": "",
-   "score": null,
-   "grades": {},
-   "again": "",
+   "overall": "A",
+   "score": 3.51,
+   "grades": {
+    "Enjoyment": "A",
+    "Things to do": "A",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "A",
+    "Getting around": "C",
+    "Value for cost": "C"
+   },
+   "again": "Yes",
    "did": "Sydney: city, Blue Mountains. Gold Coast: beach, mountains, Australia Zoo. Cairns and Port Douglas: scuba diving on the Great Barrier Reef, Mossman Gorge, Cape Tribulation, Daintree Rainforest.",
    "summary": ""
   },
@@ -232,10 +240,17 @@
    "sort": "2012-04",
    "where": "Edinburgh; London, Shrewsbury",
    "purpose": "School trip",
-   "overall": "",
-   "score": null,
-   "grades": {},
-   "again": "",
+   "overall": "B",
+   "score": 3.35,
+   "grades": {
+    "Enjoyment": "A",
+    "Things to do": "A",
+    "Food & drink": "B",
+    "Scenery & atmosphere": "B",
+    "Getting around": "C",
+    "Value for cost": "C"
+   },
+   "again": "Yes",
    "did": "Tower of London, London Eye, West End show (Shrek), gardens. Stop outside Manchester stadium. Band performance in Edinburgh castle.",
    "summary": ""
   },
@@ -245,9 +260,16 @@
    "sort": "2011-07",
    "where": "Burlington",
    "purpose": "Vacation",
-   "overall": "",
-   "score": null,
-   "grades": {},
+   "overall": "C",
+   "score": 2.22,
+   "grades": {
+    "Enjoyment": "C",
+    "Things to do": "C",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "B",
+    "Getting around": "C",
+    "Value for cost": "C"
+   },
    "again": "",
    "did": "Hikes, gondola rides, von Trapp family hotel.",
    "summary": ""
@@ -258,9 +280,16 @@
    "sort": "2010-07",
    "where": "Anchorage, Juneau, Ketchikan, Skagway",
    "purpose": "Vacation",
-   "overall": "",
-   "score": null,
-   "grades": {},
+   "overall": "A",
+   "score": 3.41,
+   "grades": {
+    "Enjoyment": "A",
+    "Things to do": "A",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "A",
+    "Getting around": "C",
+    "Value for cost": "D"
+   },
    "again": "",
    "did": "Cruise, glaciers, White Pass from Skagway",
    "summary": ""
@@ -271,9 +300,14 @@
    "sort": "2008-08",
    "where": "Cleveland, Canton",
    "purpose": "Vacation",
-   "overall": "",
-   "score": null,
-   "grades": {},
+   "overall": "C",
+   "score": 2.4,
+   "grades": {
+    "Enjoyment": "B",
+    "Things to do": "B",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "D"
+   },
    "again": "",
    "did": "Cedar Point, Halls of Fame, family visit",
    "summary": ""
