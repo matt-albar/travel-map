@@ -270,7 +270,7 @@
     "Getting around": "C",
     "Value for cost": "C"
    },
-   "again": "",
+   "again": "No",
    "did": "Hikes, gondola rides, von Trapp family hotel.",
    "summary": ""
   },
@@ -290,7 +290,7 @@
     "Getting around": "C",
     "Value for cost": "D"
    },
-   "again": "",
+   "again": "Yes",
    "did": "Cruise, glaciers, White Pass from Skagway",
    "summary": ""
   },
@@ -301,14 +301,16 @@
    "where": "Cleveland, Canton",
    "purpose": "Vacation",
    "overall": "C",
-   "score": 2.4,
+   "score": 2.65,
    "grades": {
     "Enjoyment": "B",
     "Things to do": "B",
     "Food & drink": "C",
-    "Scenery & atmosphere": "D"
+    "Scenery & atmosphere": "C",
+    "Getting around": "C",
+    "Value for cost": "B"
    },
-   "again": "",
+   "again": "Maybe",
    "did": "Cedar Point, Halls of Fame, family visit",
    "summary": ""
   },
@@ -318,10 +320,17 @@
    "sort": "2008-04",
    "where": "Orlando",
    "purpose": "School trip",
-   "overall": "",
-   "score": null,
-   "grades": {},
-   "again": "",
+   "overall": "B",
+   "score": 3.08,
+   "grades": {
+    "Enjoyment": "A",
+    "Things to do": "A",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "C",
+    "Getting around": "C",
+    "Value for cost": "C"
+   },
+   "again": "Maybe",
    "did": "Universal Studios, Disney",
    "summary": ""
   },
@@ -331,10 +340,17 @@
    "sort": "2006-07",
    "where": "Las Vegas",
    "purpose": "Vacation",
-   "overall": "",
-   "score": null,
-   "grades": {},
-   "again": "",
+   "overall": "C",
+   "score": 2.76,
+   "grades": {
+    "Enjoyment": "B",
+    "Things to do": "C",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "A",
+    "Getting around": "C",
+    "Value for cost": "C"
+   },
+   "again": "Yes",
    "did": "Grand Canyon",
    "summary": ""
   },
@@ -344,10 +360,17 @@
    "sort": "2005-07",
    "where": "Outer Banks",
    "purpose": "Vacation",
-   "overall": "",
-   "score": null,
-   "grades": {},
-   "again": "",
+   "overall": "C",
+   "score": 2.86,
+   "grades": {
+    "Enjoyment": "B",
+    "Things to do": "B",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "B",
+    "Getting around": "C",
+    "Value for cost": "B"
+   },
+   "again": "Maybe",
    "did": "Beach house",
    "summary": ""
   },
@@ -357,10 +380,17 @@
    "sort": "2004-11",
    "where": "Boston",
    "purpose": "Vacation",
-   "overall": "",
-   "score": null,
-   "grades": {},
-   "again": "",
+   "overall": "B",
+   "score": 2.92,
+   "grades": {
+    "Enjoyment": "B",
+    "Things to do": "B",
+    "Food & drink": "B",
+    "Scenery & atmosphere": "B",
+    "Getting around": "C",
+    "Value for cost": "B"
+   },
+   "again": "Yes",
    "did": "Star Wars exhibit at museum",
    "summary": ""
   },
@@ -370,10 +400,17 @@
    "sort": "2003-07",
    "where": "Williamsburg, Natural Bridge, Roanoke",
    "purpose": "Vacation",
-   "overall": "",
-   "score": null,
-   "grades": {},
-   "again": "",
+   "overall": "C",
+   "score": 2.86,
+   "grades": {
+    "Enjoyment": "B",
+    "Things to do": "B",
+    "Food & drink": "C",
+    "Scenery & atmosphere": "B",
+    "Getting around": "C",
+    "Value for cost": "B"
+   },
+   "again": "Maybe",
    "did": "Williamsburg, Natural Bridge State Park",
    "summary": ""
   }
