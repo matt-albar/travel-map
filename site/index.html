@@ -28,6 +28,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
 header,main,footer{max-width:1240px;margin:0 auto;padding:0 16px}
 header{padding-top:24px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 14px}
+nav a{color:var(--mute);text-decoration:none;font-weight:500;padding:8px 0;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--seen)}nav a:hover{color:var(--ink)}
 h1{font-size:clamp(30px,5vw,52px);line-height:1.05;font-weight:700;margin:0 0 6px}
 .sub{color:var(--mute);margin:0 0 18px}
 .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 16px}
@@ -97,6 +100,7 @@ footer{color:var(--mute);font-size:14px;padding-bottom:28px}
 </head>
 <body>
 <header>
+<nav aria-label="Pages"><a href="./" aria-current="page">Map</a><a href="trips.html">My travel history</a></nav>
 <h1 id="h">Where I've been, and where I'm going next</h1>
 <div class="stats" id="stats"></div>
 </header>
@@ -140,7 +144,7 @@ document.getElementById('s2').setAttribute('d',d3.symbol(d3.symbolDiamond,70)())
 const show={V:true,1:true,2:true,3:true},F={m:'',c:'',d:''};
 const svg=d3.select('#map'),g=svg.append('g'),gl=g.append('g'),gs=g.append('g'),gp=g.append('g');
 const proj=d3.geoNaturalEarth1(),path=d3.geoPath(proj);
-let E=[],M=[],k=1,sel=new Set(),W=0,H=0,FC=null,Y=9999,Y0=0,Y1=0,timer=null;
+let RT=new Map(),E=[],M=[],k=1,sel=new Set(),W=0,H=0,FC=null,Y=9999,Y0=0,Y1=0,timer=null;
 const regions={zW:null,zN:[[-170,72],[-52,8]],zE:[[-26,71],[35,34]],zA:[[90,45],[180,-48]]};
 const zoom=d3.zoom().scaleExtent([1,40]).on('zoom',e=>{k=e.transform.k;g.attr('transform',e.transform);place()});
 svg.call(zoom).on('click',()=>closeTip());
@@ -208,9 +212,11 @@ function entryHtml(e){
   (e.days?`<p><span class="k">Whole trip:</span> ${esc(e.days)} days${e.cost?`, about ${esc(money(e.cost))} per person`:''}</p>`:'')+'</div>'}
  if(e.status==='Visited')return `<div class="e"><p><span class="tag v">Visited</span>${esc(e.trip)} · ${esc(e.when)}</p>`+
   photoHtml(e)+(e.memory?`<p class="mem">${esc(e.memory)}</p>`:'')+(e.note?`<p>${esc(e.note)}</p>`:'')+(e.purpose?`<p><span class="k">Purpose:</span> ${esc(e.purpose)}</p>`:'')+
-  (!e.note&&e.highlights?`<p>${esc(e.highlights)}</p>`:'')+(/^https?:\/\//.test(e.album||'')?`<p><a href="${esc(e.album)}" target="_blank" rel="noopener">Photo album</a></p>`:'')+'</div>';
+  (!e.note&&e.highlights?`<p>${esc(e.highlights)}</p>`:'')+(/^https?:\/\//.test(e.album||'')?`<p><a href="${esc(e.album)}" target="_blank" rel="noopener">Photo album</a></p>`:'')+gradeHtml(e.trip)+'</div>';
  return `<div class="e"><p><span class="tag h">${e.status==='Lived'?'Lived here':'Home base'}</span></p></div>`;
 }
+const tripId=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function gradeHtml(n){const t=RT.get(n);return t?`<p><a href="trips.html#${tripId(n)}">${t.overall?`My grade: ${esc(t.overall)}`:'More about this trip'}</a></p>`:''}
 function photoHtml(e){return /^(https:\/\/|photos\/)/.test(e.photo||'')?`<img src="${esc(e.photo)}" alt="${esc(e.trip)}" loading="lazy" onerror="this.remove()">`:''}
 function showTip(html){const t=document.getElementById('tip');t.innerHTML=html+'<button class="x" aria-label="Close">✕</button>';t.style.display='block';
  t.querySelector('.x').onclick=e=>{e.stopPropagation();closeTip()};
@@ -229,7 +235,7 @@ function tripTip(name,b){
  const e=ms[0].es.find(e=>e.trip===name);
  const head=b?`<p><span class="tag t${tierN(e.tier)}">${esc(tierL[tierN(e.tier)])}</span>${esc(e.best||'')}</p><p>${esc(e.todo||'')}</p>`+(e.days?`<p><span class="k">Trip:</span> ${esc(e.days)} days${e.cost?`, about ${esc(money(e.cost))} per person`:''}</p>`:'')
   :`<p><span class="tag v">Visited</span>${esc(e.when)}${e.purpose?' · '+esc(e.purpose):''}</p>`+photoHtml(e)+(e.memory?`<p class="mem">${esc(e.memory)}</p>`:'')+(e.highlights?`<p>${esc(e.highlights)}</p>`:'')+(/^https?:\/\//.test(e.album||'')?`<p><a href="${esc(e.album)}" target="_blank" rel="noopener">Photo album</a></p>`:'');
- showTip(`<h3>${esc(name)}</h3>${head}<p class="k">${ms.length} stop${ms.length>1?'s':''}:</p><div class="stops">${ms.map(m=>`<button data-m="${M.indexOf(m)}">${esc(m.place)}</button>`).join('')}</div>`);
+ showTip(`<h3>${esc(name)}</h3>${head}${b?'':gradeHtml(name)}<p class="k">${ms.length} stop${ms.length>1?'s':''}:</p><div class="stops">${ms.map(m=>`<button data-m="${M.indexOf(m)}">${esc(m.place)}</button>`).join('')}</div>`);
  document.getElementById('wrap').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
 }
 function go(id){const b=regions[id];if(!b){svg.transition().duration(600).call(zoom.transform,d3.zoomIdentity);return}
@@ -268,8 +274,9 @@ tg('fV','V');tg('f1',1);tg('f2',2);tg('f3',3);
 Object.keys(regions).forEach(id=>document.getElementById(id).onclick=()=>go(id));
 addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()});
 
-Promise.all(['countries-50m.json','states-10m.json','places.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f);return r.json()}))).then(([w,s,p])=>{
- E=p;document.getElementById('load').remove();
+const ratings=fetch('ratings.json').then(r=>r.ok?r.json():{trips:[]}).catch(()=>({trips:[]}));
+Promise.all([...['countries-50m.json','states-10m.json','places.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw new Error(f);return r.json()})),ratings]).then(([w,s,p,rt])=>{
+ E=p;RT=new Map(rt.trips.map(t=>[t.trip,t]));document.getElementById('load').remove();
  const by=new Map();E.forEach(e=>{const key=e.place+'|'+e.lat.toFixed(2)+'|'+e.lng.toFixed(2);if(!by.has(key))by.set(key,{place:e.place,lat:e.lat,lng:e.lng,es:[]});by.get(key).es.push(e)});
  M=[...by.values()].sort((a,b)=>(a.es.some(e=>!isB(e)))-(b.es.some(e=>!isB(e))));
  const ys=E.filter(e=>e.year!=null).map(e=>e.year);Y0=Math.min(...ys);Y1=Math.max(...ys);Y=Y1;
@@ -289,6 +296,9 @@ Promise.all(['countries-50m.json','states-10m.json','places.json'].map(f=>fetch(
  mk.append('title').text(m=>m.place);
  lists();render();draw();highlights();
  new ResizeObserver(draw).observe(svg.node());
+ // A link such as ./#trip=iceland opens that trip on the map.
+ const openTrip=()=>{const id=(location.hash.match(/^#trip=([a-z0-9-]+)$/)||[])[1],t=id&&LV.find(([n])=>tripId(n)===id);if(t)tripTip(t[0],false)};
+ openTrip();addEventListener('hashchange',openTrip);
 }).catch(e=>{document.getElementById('load').textContent='Map data did not load ('+e.message+').'});
 }
 </script>

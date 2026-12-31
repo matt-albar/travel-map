@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My travel history</title>
+<meta name="description" content="Matt's past trips: what he did on each one and how he graded it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My travel history">
+<meta property="og:description" content="What I did on each trip, and the grade I gave it.">
+<meta property="og:url" content="https://matt-albar.github.io/travel-map/trips.html">
+<meta property="og:image" content="https://matt-albar.github.io/travel-map/preview.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f9,#0d171d);--ink:light-dark(#14232b,#e6eef1);--mute:light-dark(#56666e,#9aacb4);
+--seen:#0f8a85;--link:light-dark(#0b716d,#5cc4be);--card:light-dark(#ffffff,#152229);--line:light-dark(#d5dde1,#2a3b44);
+--A:#0b716d;--B:#4a7526;--C:#80620a;--D:#ad4a17;--F:#9c1f1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding-top:24px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 14px}
+nav a{color:var(--mute);text-decoration:none;font-weight:500;padding:8px 0;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--seen)}nav a:hover{color:var(--ink)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 18px}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--seen);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.bar span{color:var(--mute);font-size:14px}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details{margin:0 0 14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute)}
+summary::before{content:'▸';margin-right:8px}details[open] summary::before{transform:rotate(90deg)}summary::-webkit-details-marker{display:none}
+details dl{margin:0;display:grid;gap:10px}dt{font-weight:500}dt small{color:var(--mute);font-weight:400;margin-left:6px}dd{margin:0;color:var(--mute);font-size:15px}
+.scale{color:var(--mute);font-size:15px;margin:14px 0 0}
+#list{list-style:none;margin:0;padding:0}
+.trip{display:grid;grid-template-columns:64px 1fr;gap:0 18px;padding:22px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
+.trip:target h2{text-decoration:underline;text-decoration-color:var(--seen);text-decoration-thickness:3px;text-underline-offset:5px}
+.big{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-size:36px;font-weight:700;color:#fff}
+.big.none{border:2px dashed var(--line);color:var(--mute);font-size:12px;line-height:1.2;font-weight:500;text-align:center}
+.gA{background:var(--A)}.gB{background:var(--B)}.gC{background:var(--C)}.gD{background:var(--D)}.gF{background:var(--F)}
+h2{font-size:24px;line-height:1.2;margin:0}
+.meta{color:var(--mute);font-size:15px;margin:3px 0 0}
+.sum{font-size:18px;margin:10px 0 0;white-space:pre-line}
+.did{margin:10px 0 0}.did p{margin:0 0 4px}
+.cr{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.cr li{display:flex;align-items:center;gap:6px}
+.cr b{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:#fff}
+.foot{margin:10px 0 0;font-size:15px}
+footer{color:var(--mute);font-size:14px;padding-top:20px;padding-bottom:28px}
+@media(max-width:520px){.trip{grid-template-columns:48px 1fr;gap:0 14px}.big{width:48px;height:48px;font-size:28px;border-radius:11px}.big.none{font-size:10px}h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Pages"><a href="./">Map</a><a href="trips.html" aria-current="page">My travel history</a></nav>
+<h1>My travel history</h1>
+<p class="sub" id="sub">What I did on each trip, and the grade I gave it.</p>
+</header>
+<main>
+<div class="bar" role="group" aria-label="Sort trips"><span>Sort by</span><button id="new" aria-pressed="true">Newest</button><button id="best" aria-pressed="false">Highest grade</button></div>
+<details><summary>How I grade trips</summary><div id="how"></div></details>
+<ol id="list"><li>Loading trips…</li></ol>
+</main>
+<footer>Trips for work, conferences and most weddings are left out, because I had too little time there to judge the place fairly.</footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tripId=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const weight=w=>w===2?'counts double':w===.5?'counts half':w===1||w==null?'':`counts ${w}×`;
+// "Lisbon: castle, tram. Porto: market" becomes one line per place, with the place in bold.
+const did=t=>t.split(/(?<=[^.\s]{2}\.)\s+(?=\S)/).map(s=>{const m=s.match(/^([^:.]{2,40}):\s+(.*)$/s);return `<p>${m?`<strong>${esc(m[1])}:</strong> ${esc(m[2])}`:esc(s)}</p>`}).join('');
+const again={Yes:"I'd go again.",Maybe:'I might go again.',No:"I wouldn't go again."};
+let D=null;
+function card(t){
+ const g=D.criteria.filter(c=>t.grades[c.name]);
+ return `<li class="trip" id="${tripId(t.trip)}">`+
+  (t.overall?`<div class="big g${esc(t.overall)}" role="img" aria-label="Overall grade ${esc(t.overall)}">${esc(t.overall)}</div>`:'<div class="big none">Not graded</div>')+
+  `<div><h2>${esc(t.trip)}</h2><p class="meta">${[t.when,t.where,t.purpose].filter(Boolean).map(esc).join(' · ')}</p>`+
+  (t.summary?`<p class="sum">${esc(t.summary)}</p>`:'')+
+  (t.did?`<div class="did">${did(t.did)}</div>`:'')+
+  (g.length?`<ul class="cr">${g.map(c=>`<li><b class="g${esc(t.grades[c.name])}">${esc(t.grades[c.name])}</b>${esc(c.name)}</li>`).join('')}</ul>`:'')+
+  `<p class="foot">${again[t.again]?again[t.again]+' ':''}<a href="./#trip=${tripId(t.trip)}">See it on the map</a></p></div></li>`;
+}
+function draw(best){
+ const ts=[...D.trips];if(best)ts.sort((a,b)=>(b.overall?b.score??0:-1)-(a.overall?a.score??0:-1));
+ $('list').innerHTML=ts.map(card).join('');$('best').setAttribute('aria-pressed',best);$('new').setAttribute('aria-pressed',!best)}
+$('new').onclick=()=>draw(false);$('best').onclick=()=>draw(true);
+fetch('ratings.json').then(r=>{if(!r.ok)throw new Error('ratings.json');return r.json()}).then(d=>{
+ D=d;const n=d.trips.filter(t=>t.overall).length,all=d.trips.length;
+ $('sub').textContent=`What I did on ${all} trips, and the grades I gave them.`+(n<all?` ${n} graded so far.`:'');
+ $('how').innerHTML='<dl>'+d.criteria.map(c=>`<div><dt>${esc(c.name)}${weight(c.weight)?`<small>${weight(c.weight)}</small>`:''}</dt><dd>${esc(c.covers)}</dd></div>`).join('')+'</dl>'+
+  `<p class="scale">${d.scale.map(s=>`${esc(s.grade)}: ${esc(s.meaning.toLowerCase())}`).join(', ')}. The overall grade is the weighted average of the criteria I graded.</p>`;
+ draw(false);
+ const el=location.hash&&$(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView();
+}).catch(e=>{$('list').innerHTML=`<li>The trips did not load (${esc(e.message)}).</li>`});
+}
+</script>
+</body>
+</html>

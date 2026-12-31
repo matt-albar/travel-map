@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Rebuild site/places.json from the "Matt - Vacations & Trips" Google Sheet.
+"""Rebuild site/places.json and site/ratings.json from the "Matt - Vacations & Trips" Google Sheet.
 
-Reads three tabs as CSV: Map Points, Travel History and Travel Backlog.
+places.json (the map) comes from Map Points, Travel History and Travel Backlog.
+ratings.json (the travel history page) comes from My travel history and Rating Guide.
 The sheet must be viewable by anyone with the link (or published to the web).
 
 Usage:
@@ -12,9 +13,11 @@ import csv, io, json, os, re, sys, urllib.parse, urllib.request
 
 SHEET_ID = os.environ.get("SHEET_ID", "1_hInQVdeuf4L27VEYTx7Cj_JPHW4yDZOSemC85sR7rc")
 OUT = os.path.join(os.path.dirname(__file__), "..", "site", "places.json")
+RATINGS_OUT = os.path.join(os.path.dirname(__file__), "..", "site", "ratings.json")
 # The map shapes name a few countries differently from the sheet.
 COUNTRY_NAMES = {"United States": "United States of America", "Dominican Republic": "Dominican Rep."}
-TAB_GIDS = {"Map Points": 300, "Travel History": 1992344951, "Travel Backlog": 2071932707}
+TAB_GIDS = {"Map Points": 300, "Travel History": 1992344951, "Travel Backlog": 2071932707,
+            "My travel history": 400, "Rating Guide": 401}
 PHOTO_DIR = os.path.join(os.path.dirname(__file__), "..", "site", "photos")
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -49,7 +52,7 @@ def photo_for(trip, url):
     return url if url.startswith("https://") else ""
 
 
-def read_tab(name, local_dir=None):
+def read_text(name, local_dir=None):
     if local_dir:
         with open(os.path.join(local_dir, name + ".csv"), encoding="utf-8") as f:
             text = f.read()
@@ -69,7 +72,12 @@ def read_tab(name, local_dir=None):
                 print(f"warning: {name}: export failed ({e}); trying gviz", file=sys.stderr)
         if text.lstrip().startswith("<"):
             raise RuntimeError(f"Google returned a web page for '{name}'. Is the sheet shared as 'Anyone with the link can view'?")
-    return [{k.strip(): (v or "").strip() for k, v in row.items()} for row in csv.DictReader(io.StringIO(text))]
+    return text
+
+
+def read_tab(name, local_dir=None):
+    return [{(k or "").strip(): (v or "").strip() for k, v in row.items() if k is not None}
+            for row in csv.DictReader(io.StringIO(read_text(name, local_dir)))]
 
 
 def num(s):
@@ -78,6 +86,50 @@ def num(s):
         return float(s) if "." in s else int(s)
     except ValueError:
         return None
+
+
+def guide_table(rows, first_header):
+    """The rows under the header row that starts with first_header, up to the next blank row."""
+    start = next(i for i, r in enumerate(rows) if r and r[0].strip() == first_header)
+    out = []
+    for r in rows[start + 1:]:
+        if not r or not r[0].strip():
+            break
+        out.append(dict(zip([h.strip() for h in rows[start]], [c.strip() for c in r])))
+    return out
+
+
+def month_key(text):
+    """'Sep 2026' -> '2026-09', for sorting."""
+    m = re.match(r"([A-Za-z]{3})[a-z]* (\d{4})$", text)
+    return f"{m[2]}-{MONTHS.index(m[1].title()) + 1:02d}" if m and m[1].title() in MONTHS else ""
+
+
+def build_ratings(local=None):
+    guide = list(csv.reader(io.StringIO(read_text("Rating Guide", local))))
+    criteria = [{"name": r["Criterion"], "weight": num(r.get("Weight", "")), "covers": r.get("What it covers", "")}
+                for r in guide_table(guide, "Criterion")]
+    scale = [{"grade": r["Grade"], "meaning": r.get("Meaning", "")} for r in guide_table(guide, "Grade")]
+    letters = {s["grade"] for s in scale}
+
+    trips = []
+    for r in read_tab("My travel history", local):
+        if not r.get("Trip"):
+            continue
+        overall = r.get("Overall grade", "")
+        trips.append({
+            "trip": r["Trip"], "when": r.get("Start", ""), "sort": month_key(r.get("Start", "")),
+            "where": r.get("Where", ""), "purpose": r.get("Purpose", ""),
+            "overall": overall if overall in letters else "", "score": num(r.get("Score (0-4)", "")),
+            "grades": {c["name"]: r[c["name"]] for c in criteria if r.get(c["name"]) in letters},
+            "again": r.get("Go again?", ""), "did": r.get("What I did", ""), "summary": r.get("Trip summary", "")})
+    if not trips or not criteria:
+        raise RuntimeError("no trips or criteria found")
+    trips.sort(key=lambda t: t["sort"], reverse=True)
+    with open(RATINGS_OUT, "w", encoding="utf-8") as f:
+        json.dump({"criteria": criteria, "scale": scale, "trips": trips}, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print(f"Wrote {len(trips)} trips to {os.path.normpath(RATINGS_OUT)}")
 
 
 def main():
@@ -132,6 +184,12 @@ def main():
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(f"Wrote {len(out)} places to {os.path.normpath(OUT)}")
+
+    # A problem in the ratings tabs shouldn't hold back the map: keep the last saved ratings.json.
+    try:
+        build_ratings(local)
+    except Exception as e:
+        print(f"::warning::Ratings not updated, keeping the last saved ones: {type(e).__name__}: {e}")
 
 
 if __name__ == "__main__":

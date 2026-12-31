@@ -13,8 +13,10 @@ The data comes from my "Matt - Vacations & Trips" Google Sheet:
 | Map Points | One row per pin: place, latitude, longitude, and the trip or destination it belongs to |
 | Travel History | Trip dates, purpose, highlights and photo album links shown in pin popups |
 | Travel Backlog | Tier, best time to go, things to do and estimated cost shown in pin popups |
+| My travel history | Grades, what I did and trip summaries on the My travel history page |
+| Rating Guide | Criteria, weights and grade scale shown on that page |
 
-The GitHub Action in `.github/workflows/deploy.yml` runs every day, on every push to `main`, and on demand (Actions tab, "Run workflow"). It runs `scripts/build_places.py`, which reads those tabs, rewrites `site/places.json`, commits it if anything changed, and deploys `site/` to GitHub Pages. No pull requests or approvals are involved.
+The GitHub Action in `.github/workflows/deploy.yml` runs every day, on every push to `main`, and on demand (Actions tab, "Run workflow"). It runs `scripts/build_places.py`, which reads those tabs, rewrites `site/places.json` and `site/ratings.json`, commits them if anything changed, and deploys `site/` to GitHub Pages. No pull requests or approvals are involved.
 
 If the sheet can't be read, the site deploys with the last saved `places.json`, and the run shows a warning.
 
@@ -30,7 +32,9 @@ The site leaves out the History tab's Est. Cost and Notes columns.
 
 ## Files
 - `site/index.html`: the page (D3 + TopoJSON, no build step)
+- `site/trips.html`: the My travel history page
 - `site/places.json`: generated pin data
+- `site/ratings.json`: generated trip grades and summaries
 - `site/countries-50m.json`, `site/states-10m.json`: map shapes from Natural Earth via [world-atlas](https://github.com/topojson/world-atlas) and [us-atlas](https://github.com/topojson/us-atlas)
 - `site/d3.min.js`, `site/topojson-client.min.js`: vendored libraries (BSD/ISC licensed)
 

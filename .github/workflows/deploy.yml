@@ -38,13 +38,13 @@ jobs:
       - name: Save updated data to the repo
         if: steps.data.outcome == 'success'
         run: |
-          if git diff --quiet -- site/places.json; then
+          git add site/*.json
+          if git diff --cached --quiet; then
             echo "No data changes."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add site/places.json
-            git commit -m "Update places.json from the Google Sheet"
+            git commit -m "Update site data from the Google Sheet"
             git push
           fi
 
