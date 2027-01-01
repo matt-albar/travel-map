@@ -1,6 +1,6 @@
 # Travel map
 
-An interactive map of places I've been (green) and places on my travel list (blue, darker for higher priority).
+An interactive map of places I've been (teal) and places on my travel list (coral, darker for higher priority).
 
 **Live site:** https://matt-albar.github.io/travel-map/
 
@@ -25,7 +25,7 @@ If the sheet can't be read, the site deploys with the last saved `places.json`, 
 2. Add a row to **Map Points** with the place name, coordinates (right-click the spot in Google Maps to copy them), Source (`History`, `Backlog` or `Home`), and the exact Trip or Destination name.
 3. The site picks it up on the next daily run, or right away if you run the workflow by hand.
 
-When a backlog destination's Status is set to `Done`, its pins turn green.
+When a backlog destination's Status is set to `Done`, its pins turn teal.
 
 ## Not published
 The site leaves out the History tab's Est. Cost and Notes columns.
