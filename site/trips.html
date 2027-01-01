@@ -10,28 +10,31 @@
 <meta property="og:description" content="What I did on each trip, and the grade I gave it.">
 <meta property="og:url" content="https://matt-albar.github.io/travel-map/trips.html">
 <meta property="og:image" content="https://matt-albar.github.io/travel-map/preview.png">
+<script>/* follow the light/dark choice made on matt-albar.github.io */
+try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navc:light-dark(#0b716d,#5cc4be);
---bg:light-dark(#f6f8f9,#0d171d);--ink:light-dark(#14232b,#e6eef1);--mute:light-dark(#56666e,#9aacb4);
---seen:#0f8a85;--link:light-dark(#0b716d,#5cc4be);--card:light-dark(#ffffff,#152229);--line:light-dark(#d5dde1,#2a3b44);
---A:#0b716d;--B:#4a7526;--C:#80620a;--D:#ad4a17;--F:#9c1f1f}
+:root{color-scheme:light dark;--navc:light-dark(#0b5cad,#6aa8f0);
+--bg:light-dark(#ffffff,#0f1318);--ink:light-dark(#14202e,#e8ecf1);--mute:light-dark(#4f5b69,#b3bcc6);--head:light-dark(#00244d,#9cc3f5);--band:light-dark(#004730,#003a28);
+--seen:#1a7f52;--link:light-dark(#0b5cad,#6aa8f0);--card:light-dark(#ffffff,#171c22);--line:light-dark(#d3dce6,#2a323c);
+--A:#00613f;--B:#4a7526;--C:#80620a;--D:#ad4a17;--F:#9c1f1f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 header,main,footer{max-width:900px;margin:0 auto;padding:0 16px}
-header{padding-top:24px}
+header{max-width:none;background:var(--band);color:#fff;padding:24px max(16px,calc(50% - 434px)) 28px;margin-bottom:24px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600}h2{color:var(--head)}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-nav a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--navc);color:var(--navc);background:var(--card);text-decoration:none;font-weight:500}
-nav a:hover{text-decoration:underline}nav a[aria-current]{background:#0b716d;border-color:#0b716d;color:#fff}
-h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 8px}
-.sub{color:var(--mute);margin:0 0 18px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;border:2px solid #fff;color:#fff;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}nav a[aria-current]{background:#fff;color:#004730}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-.01em;margin:0 0 8px}
+.sub{color:#fff;margin:0}
 a{color:var(--link)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--seen);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
 .bar span{color:var(--mute);font-size:14px}
-button{font:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--navc);color:light-dark(#ffffff,#0b1420);border-color:var(--navc)}
 details{margin:0 0 14px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute)}
 summary::before{content:'▸';margin-right:8px}details[open] summary::before{transform:rotate(90deg)}summary::-webkit-details-marker{display:none}
 details dl{margin:0;display:grid;gap:10px}dt{font-weight:500}dt small{color:var(--mute);font-weight:400;margin-left:6px}dd{margin:0;color:var(--mute);font-size:15px}
@@ -39,7 +42,7 @@ details dl{margin:0;display:grid;gap:10px}dt{font-weight:500}dt small{color:var(
 #list{list-style:none;margin:0;padding:0}
 .trip{display:grid;grid-template-columns:64px 1fr;gap:0 18px;padding:22px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
 .trip:target h2{text-decoration:underline;text-decoration-color:var(--seen);text-decoration-thickness:3px;text-underline-offset:5px}
-.big{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-size:36px;font-weight:700;color:#fff}
+.big{width:64px;height:64px;border-radius:4px;display:grid;place-items:center;font:600 34px Fraunces,Georgia,serif;color:#fff}
 .big.none{border:2px dashed var(--line);color:var(--mute);font-size:12px;line-height:1.2;font-weight:500;text-align:center}
 .gA{background:var(--A)}.gB{background:var(--B)}.gC{background:var(--C)}.gD{background:var(--D)}.gF{background:var(--F)}
 h2{font-size:24px;line-height:1.2;margin:0}
@@ -48,10 +51,10 @@ h2{font-size:24px;line-height:1.2;margin:0}
 .did{margin:10px 0 0}.did p{margin:0 0 4px}
 .cr{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:14px}
 .cr li{display:flex;align-items:center;gap:6px}
-.cr b{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:#fff}
+.cr b{width:24px;height:24px;border-radius:4px;display:grid;place-items:center;color:#fff}
 .foot{margin:10px 0 0;font-size:15px}
 footer{color:var(--mute);font-size:14px;padding-top:20px;padding-bottom:28px}
-@media(max-width:520px){.trip{grid-template-columns:48px 1fr;gap:0 14px}.big{width:48px;height:48px;font-size:28px;border-radius:11px}.big.none{font-size:10px}h2{font-size:21px}}
+@media(max-width:520px){.trip{grid-template-columns:48px 1fr;gap:0 14px}.big{width:48px;height:48px;font-size:28px;border-radius:4px}.big.none{font-size:10px}h2{font-size:21px}}
 </style>
 </head>
 <body>
